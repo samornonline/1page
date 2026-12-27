@@ -698,6 +698,20 @@
         const isVisitLayout = () => true;
         const getUsableSlots = () => [imgSlot1, imgSlot2, imgSlot3, imgSlot4, imgSlot5].filter(slot => slot.active && slot.element);
 
+        // ปรับขนาดผืนผ้าใบให้มีสัดส่วนเท่ากับภาพพื้นหลัง (ความกว้างอ้างอิง 1240 หน่วยเดิม)
+        const applyCanvasSizeFromBg = () => {
+            const sw = bgImage ? (bgImage.naturalWidth || bgImage.width) : 0;
+            const sh = bgImage ? (bgImage.naturalHeight || bgImage.height) : 0;
+            const w = 1240;
+            const h = (sw && sh) ? Math.round(w * sh / sw) : 1754;
+            if (canvas.width !== w || canvas.height !== h) {
+                canvas.width = w;
+                canvas.height = h;
+            }
+            const box = document.querySelector('.canvas-container');
+            if (box) box.style.aspectRatio = `${w} / ${h}`;
+        };
+
         const loadBackgroundImage = (src, isObjectUrl = false) => {
             const img = new Image();
             img.crossOrigin = 'anonymous';
@@ -705,6 +719,7 @@
                 if (bgObjectUrl && bgObjectUrl !== src) URL.revokeObjectURL(bgObjectUrl);
                 bgObjectUrl = isObjectUrl ? src : null;
                 bgImage = img;
+                applyCanvasSizeFromBg();
                 drawCanvas();
             };
             img.onerror = () => {
@@ -728,37 +743,17 @@
         };
 
         const drawBackground = () => {
+            if (bgImage && (bgImage.naturalWidth || bgImage.width)) {
+                // แสดงภาพพื้นหลัง 100% เต็มผืนผ้าใบ (สัดส่วนเท่ากันจึงไม่ครอบตัดและไม่บิดเบี้ยว)
+                ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
+                return;
+            }
             const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
             g.addColorStop(0, '#f8fafc');
             g.addColorStop(0.5, '#f1f5f9');
             g.addColorStop(1, '#e2e8f0');
             ctx.fillStyle = g;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            if (bgImage && (bgImage.naturalWidth || bgImage.width)) {
-                const sw = bgImage.naturalWidth || bgImage.width;
-                const sh = bgImage.naturalHeight || bgImage.height;
-                const targetRatio = canvas.width / canvas.height;
-                const currentRatio = sw / sh;
-                let sx, sy, sWidth, sHeight;
-                if (currentRatio > targetRatio) {
-                    sHeight = sh;
-                    sWidth = sh * targetRatio;
-                    sx = (sw - sWidth) / 2;
-                    sy = 0;
-                } else {
-                    sWidth = sw;
-                    sHeight = sw / targetRatio;
-                    sx = 0;
-                    sy = (sh - sHeight) / 2;
-                }
-                ctx.save();
-                ctx.drawImage(bgImage, sx, sy, sWidth, sHeight, 0, 0, canvas.width, canvas.height);
-                // ม่านจางสว่างเพื่อรักษาอัตราส่วนคอนทราสต์ให้ตัวอักษรสีเข้มอ่านง่าย
-                ctx.fillStyle = 'rgba(248, 250, 252, 0.72)';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.restore();
-            }
         };
 
         const getThaiDateString = (dateStr) => {
@@ -1451,17 +1446,31 @@
             ctx.restore();
         };
 
+        // ส่งออกภาพขนาดเท่ากับภาพพื้นหลังจริง (พิกเซลเท่ากัน)
+        const exportCanvasBlob = (callback, quality) => {
+            const outW = (bgImage && (bgImage.naturalWidth || bgImage.width)) || canvas.width;
+            const outH = (bgImage && (bgImage.naturalHeight || bgImage.height)) || canvas.height;
+            const out = document.createElement('canvas');
+            out.width = outW;
+            out.height = outH;
+            const octx = out.getContext('2d');
+            octx.imageSmoothingEnabled = true;
+            octx.imageSmoothingQuality = 'high';
+            octx.drawImage(canvas, 0, 0, outW, outH);
+            out.toBlob(callback, 'image/jpeg', quality);
+        };
+
         let previewObjectUrl = null, previewToken = 0, drawRafId = null;
         const updatePreview = () => {
             if (!previewImg) return;
             const token = ++previewToken;
-            canvas.toBlob((blob) => {
+            exportCanvasBlob((blob) => {
                 if (!blob || token !== previewToken) return;
                 const newUrl = URL.createObjectURL(blob);
                 previewImg.src = newUrl;
                 if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
                 previewObjectUrl = newUrl;
-            }, 'image/jpeg', 0.8);
+            }, 0.8);
         };
 
         const drawCanvas = () => {
@@ -1680,7 +1689,7 @@
             }
             const dlConfirm = await Swal.fire({ icon: 'info', title: 'ตรวจสอบข้อมูลก่อนแชร์', text: 'ตรวจสอบชื่อบุคคลและข้อมูลคดีให้เหมาะสมกับผู้รับก่อนส่ง LINE', showCancelButton: true, confirmButtonText: 'ตรวจสอบแล้ว ดาวน์โหลด JPG', cancelButtonText: 'ยกเลิก' });
             if (!dlConfirm.isConfirmed) return;
-            canvas.toBlob((blob) => {
+            exportCanvasBlob((blob) => {
                 if (!blob) return;
                 const tsNow = new Date(), pad = n => String(n).padStart(2, '0');
                 const fn = `#SM54D2U_R-วุโสOK-${tsNow.getFullYear()}${pad(tsNow.getMonth() + 1)}${pad(tsNow.getDate())}-${pad(tsNow.getHours())}${pad(tsNow.getMinutes())}${pad(tsNow.getSeconds())}.jpg`;
@@ -1688,7 +1697,7 @@
                 link.download = fn;
                 link.href = URL.createObjectURL(blob);
                 link.click();
-            }, 'image/jpeg', 0.92);
+            }, 0.92);
         });
 
         addSafeListener('btn-reset-all', 'click', async () => {
