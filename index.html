@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
+    <title>R-วุโส OK : Krathumbaen N@Tive</title>
+    <link rel="icon" type="image/png" href="https://sm54d2u.xo.je/images/logo_ktb.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body { font-family: 'Noto Sans Thai', 'Sarabun', sans-serif; background-color: #0f172a; color: #f1f5f9; overflow-x: hidden; }
+        .a4-preview-box { aspect-ratio: 1 / 1.4142; width: 100%; max-width: 480px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); background-color: #1e293b; position: relative; overflow: hidden; }
+        #hidden-canvas { display: none; }
+        .mobile-action-bar { margin-top: 1.5rem; }
+
+        .form-panel { position: relative; background-image: linear-gradient(135deg, rgba(99,102,241,.16), rgba(15,23,42,0) 38%, rgba(236,72,153,.09)); box-shadow: 0 0 0 1px rgba(99,102,241,.28), 0 24px 48px -24px rgba(99,102,241,.45); }
+        .form-panel h2 { background: linear-gradient(90deg,#a5b4fc,#f0abfc,#fdba74); -webkit-background-clip: text; background-clip: text; color: transparent; border-bottom-color: rgba(129,140,248,.4); }
+        .form-panel h3 { padding: .45rem .75rem; border-radius: .65rem; color: #e2e8f0; border-left: 3px solid #818cf8; background: linear-gradient(90deg, rgba(99,102,241,.25), rgba(99,102,241,0)); }
+        #btn-download-jpg { background-image: linear-gradient(135deg,#6366f1,#8b5cf6); }
+        #btn-copy-line { background-image: linear-gradient(135deg,#0d6efd,#06b6d4); }
+        #btn-share-line { background-image: linear-gradient(135deg,#00B900,#22c55e); }
+        #btn-download-jpg:hover, #btn-copy-line:hover, #btn-share-line:hover { filter: brightness(1.12); }
+        .btn-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 9999px; font-size: .8rem; flex-shrink: 0; }
+        .btn-icon-download { background-image: linear-gradient(135deg,#fde047,#f97316); color: #7c2d12; }
+        .btn-icon-copy { background-image: linear-gradient(135deg,#f9a8d4,#e879f9); color: #581c87; }
+        .btn-icon-line { background-image: linear-gradient(135deg,#ffffff,#bbf7d0); color: #00B900; }
+
+        .slot-card { position: relative; transition: transform .2s ease, box-shadow .2s ease; }
+        .slot-card:hover { transform: translateY(-2px); }
+        .slot-card-1 { background-image: linear-gradient(160deg, rgba(244,63,94,.22), rgba(2,6,23,0) 65%); border-color: rgba(251,113,133,.65) !important; }
+        .slot-card-2 { background-image: linear-gradient(160deg, rgba(16,185,129,.22), rgba(2,6,23,0) 65%); border-color: rgba(52,211,153,.65) !important; }
+        .slot-card-3 { background-image: linear-gradient(160deg, rgba(56,189,248,.22), rgba(2,6,23,0) 65%); border-color: rgba(56,189,248,.65) !important; }
+        .slot-card-4 { background-image: linear-gradient(160deg, rgba(251,191,36,.22), rgba(2,6,23,0) 65%); border-color: rgba(251,191,36,.65) !important; }
+        .slot-card-5 { background-image: linear-gradient(160deg, rgba(167,139,250,.22), rgba(2,6,23,0) 65%); border-color: rgba(167,139,250,.65) !important; }
+
+        .btn-size-dec { background-image: linear-gradient(135deg,#f43f5e,#fb923c) !important; color: #ffffff !important; }
+        .btn-size-inc { background-image: linear-gradient(135deg,#10b981,#06b6d4) !important; color: #ffffff !important; }
+        .size-display-header { color: #fde68a !important; border-color: rgba(251,191,36,.55) !important; }
+        .size-display-content { color: #a5f3fc !important; border-color: rgba(34,211,238,.55) !important; }
+
+        @media (max-width: 640px) {
+            body { padding-bottom: env(safe-area-inset-bottom); }
+            input, select, textarea { font-size: 16px !important; min-height: 44px; }
+            input[type="checkbox"] { min-height: 1rem; min-width: 1rem; }
+            .size-ctrl-panel { max-width: 100% !important; }
+            .a4-preview-box { width: 100%; max-width: 100%; }
+            .mobile-action-bar { position: sticky; bottom: 0; z-index: 40; margin-left: -0.75rem; margin-right: -0.75rem; padding: 0.75rem; background: rgba(15, 23, 42, 0.96); border-top: 1px solid #1e293b; backdrop-filter: blur(12px); }
+        }
+
+        .cmd-checkbox, .operator-checkbox, .report-opt-checkbox { accent-color: #ef4444; }
+        label:has(> .cmd-checkbox:checked) > span,
+        label:has(> .operator-checkbox:checked) > span,
+        label:has(> .report-opt-checkbox:checked) > span { color: #ef4444; }
+        label:has(> .cmd-checkbox:not(:checked)) > span,
+        label:has(> .operator-checkbox:not(:checked)) > span,
+        label:has(> .report-opt-checkbox:not(:checked)) > span { color: #22c55e; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <header class="bg-slate-950 border-b border-slate-800 text-white py-3 px-4 sm:py-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+        <div class="flex items-start sm:items-center gap-3 min-w-0">
+            <img src="https://sm54d2u.xo.je/images/logo_ktb.png" onerror="this.style.display='none'" alt="Logo" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl shadow-md shrink-0 object-cover border border-slate-700">
+            <div class="min-w-0">
+                <h1 class="text-lg font-bold tracking-wide">R-วุโส OK : Krathumbaen N@Tive</h1>
+                <p class="hidden sm:block text-xs text-slate-400">สร้าง 1Page อัตโนมัติ (Cloudflare Pages)</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+            <div class="w-full sm:w-auto text-center text-xs bg-slate-800 border border-slate-700 text-indigo-300 py-1.5 px-4 rounded-full font-mono shrink-0">
+                สร้างสาน-แบ่งปัน: #BIGTOR53KTB #SM54D2U
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex flex-col-reverse lg:flex-row-reverse p-2 sm:p-4 lg:p-8 gap-3 sm:gap-4 lg:gap-8 items-stretch max-w-7xl w-full mx-auto">
+
+        <div class="w-full lg:w-7/12 flex flex-col items-center justify-start bg-slate-950 border border-slate-800 rounded-lg sm:rounded-2xl p-2.5 sm:p-6 lg:p-8 min-h-0 lg:min-h-[500px]">
+            <div class="size-ctrl-panel w-full mb-3 sm:mb-4 bg-slate-900 border border-slate-800 rounded-xl p-2.5 sm:p-3 space-y-2" style="max-width: 480px;">
+                <div class="grid grid-cols-2 gap-2 sm:gap-4">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1.5">ขนาดหัวเรื่อง และกรอบ</label>
+                        <div class="flex items-center gap-1 sm:gap-2">
+                            <button type="button" id="btn-header-decrease" class="btn-size-dec px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap">- ลด</button>
+                            <span id="header-font-size-display" class="size-display-header flex-grow min-w-0 text-center text-xs font-mono bg-slate-950 border border-slate-800 py-1.5 rounded-lg">AUTO</span>
+                            <button type="button" id="btn-header-increase" class="btn-size-inc px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap">+ เพิ่ม</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1.5">ขนาดข้อความเนื้อหา</label>
+                        <div class="flex items-center gap-1 sm:gap-2">
+                            <button type="button" id="btn-content-decrease" class="btn-size-dec px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap">- ลด</button>
+                            <span id="font-size-display" class="size-display-content flex-grow min-w-0 text-center text-xs font-mono bg-slate-950 border border-slate-800 py-1.5 rounded-lg">30px</span>
+                            <button type="button" id="btn-content-increase" class="btn-size-inc px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap">+ เพิ่ม</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="a4-preview-box rounded-lg overflow-hidden border border-slate-800 shadow-2xl">
+                <img id="preview-image" alt="Live rendering preview" class="w-full h-full object-contain" />
+                <div id="loader" class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center text-white space-y-4 transition-opacity duration-300">
+                    <div class="animate-spin rounded-full h-12 w-12 border-4 border-indigo-500 border-t-transparent"></div>
+                    <div class="text-center">
+                        <span id="loader-station-name" class="text-sm tracking-wider font-bold block mb-1">สถานีตำรวจภูธรกระทุ่มแบน</span>
+                        <span class="text-xs tracking-wider font-semibold block mb-1">กำลังประมวลผล...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-panel w-full lg:w-5/12 bg-slate-900 border border-slate-800 rounded-lg sm:rounded-2xl p-3 sm:p-6 flex flex-col justify-between space-y-5 sm:space-y-6">
+            <div class="space-y-5 sm:space-y-6">
+
+                <div id="status-toast" class="hidden p-3 rounded-lg text-xs bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 flex items-start gap-2">
+                    <i class="fa-solid fa-circle-info mt-0.5 flex-shrink-0"></i>
+                    <span id="status-message">กำลังโหลดข้อมูล...</span>
+                </div>
+
+                <!-- พื้นหลังของหน้า 1Page (แทน DriveApp บน Cloudflare) -->
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs font-semibold text-slate-300 flex items-center gap-2">
+                            <i class="fa-solid fa-image text-amber-400"></i> ภาพพื้นหลัง 1Page
+                        </label>
+                        <div class="flex items-center gap-2">
+                            <label for="upload-bg" class="cursor-pointer text-[11px] bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded-lg">เลือกไฟล์</label>
+                            <button type="button" id="btn-clear-bg" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg">พื้นหลังเริ่มต้น</button>
+                            <input type="file" id="upload-bg" accept="image/*" class="hidden">
+                        </div>
+                    </div>
+                    <p id="bg-status-text" class="text-[11px] text-slate-400">ใช้พื้นหลังเริ่มต้น (สามารถอัปโหลดภาพพื้นหลังใหม่ได้โดยไม่ต้องใช้ Google Drive)</p>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-font text-indigo-400 mr-2"></i> การตั้งค่าข้อความ
+                    </h3>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1.5">ข้อความหัวเรื่อง</label>
+                        <select id="header-select" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-bold mb-2">
+                            <option value="ตรวจเยี่ยมประชาชน Stop Walk & Talk">ตรวจเยี่ยมประชาชน Stop Walk & Talk</option>
+                            <option value="รายงานผลการปฏิบัติหน้าที่">รายงานผลการปฏิบัติหน้าที่</option>
+                            <option value="รายงานผลการจับกุม">รายงานผลการจับกุม</option>
+                            <option value="รายงานผลการปฏิบัติประจำวัน">รายงานผลการปฏิบัติประจำวัน</option>
+                            <option value="ประชุมงานป้องกันปราบปราม">ประชุมงานป้องกันปราบปราม</option>
+                            <option value="รายงานผลการตรวจสัมพันธ์">รายงานผลการตรวจสัมพันธ์</option>
+                            <option value="custom">-- เขียนหัวเรื่องเอง --</option>
+                        </select>
+                        <input type="text" id="text-input" value="ตรวจเยี่ยมประชาชน Stop Walk & Talk" class="hidden w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-bold" placeholder="พิมพ์หัวเรื่องที่ต้องการ...">
+                    </div>
+                </div>
+
+                <div class="hidden"><input type="checkbox" id="show-datetime" checked></div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-images text-indigo-400 mr-2"></i> <span id="image-section-title">อัปโหลดรูปภาพปฏิบัติงาน</span>
+                    </h3>
+                    <div id="image-slots-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                        <div class="slot-card slot-card-1 bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                            <span class="text-xs font-bold text-slate-300 flex items-center justify-between">
+                                <span>รูปที่ 1</span>
+                                <button id="btn-remove-img1" class="text-[10px] text-red-400 hidden">ลบ</button>
+                            </span>
+                            <div id="upload-box-1" class="upload-drop border border-dashed border-slate-700 rounded-lg p-3 text-center cursor-pointer">
+                                <label for="upload-img1" class="cursor-pointer block text-[10px] text-slate-400">
+                                    <i class="fa-solid fa-cloud-arrow-up text-indigo-400 text-base mb-0.5 block"></i> อัปโหลดรูปที่ 1
+                                </label>
+                                <input type="file" id="upload-img1" accept="image/*,.heic,.heif" class="hidden">
+                            </div>
+                            <div id="preview-container-1" class="hidden relative rounded-lg overflow-hidden border border-slate-700 aspect-[16/9] bg-slate-900">
+                                <img id="preview-thumb-1" src="" class="w-full h-full object-cover" alt="Preview 1">
+                                <button type="button" onclick="resetSlot(1)" class="absolute top-1 right-1 bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px]"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <div id="info-img1" class="text-[10px] text-slate-400 hidden flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-500"></i><span>พร้อมใช้งาน</span></div>
+                        </div>
+
+                        <div class="slot-card slot-card-2 bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                            <span class="text-xs font-bold text-slate-300 flex items-center justify-between">
+                                <span>รูปที่ 2</span>
+                                <button id="btn-remove-img2" class="text-[10px] text-red-400 hidden">ลบ</button>
+                            </span>
+                            <div id="upload-box-2" class="upload-drop border border-dashed border-slate-700 rounded-lg p-3 text-center cursor-pointer">
+                                <label for="upload-img2" class="cursor-pointer block text-[10px] text-slate-400">
+                                    <i class="fa-solid fa-cloud-arrow-up text-indigo-400 text-base mb-0.5 block"></i> อัปโหลดรูปที่ 2
+                                </label>
+                                <input type="file" id="upload-img2" accept="image/*,.heic,.heif" class="hidden">
+                            </div>
+                            <div id="preview-container-2" class="hidden relative rounded-lg overflow-hidden border border-slate-700 aspect-[4/3] bg-slate-900">
+                                <img id="preview-thumb-2" src="" class="w-full h-full object-cover" alt="Preview 2">
+                                <button type="button" onclick="resetSlot(2)" class="absolute top-1 right-1 bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px]"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <div id="info-img2" class="text-[10px] text-slate-400 hidden flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-500"></i><span>พร้อมใช้งาน</span></div>
+                        </div>
+
+                        <div class="slot-card slot-card-3 bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                            <span class="text-xs font-bold text-slate-300 flex items-center justify-between">
+                                <span>รูปที่ 3</span>
+                                <button id="btn-remove-img3" class="text-[10px] text-red-400 hidden">ลบ</button>
+                            </span>
+                            <div id="upload-box-3" class="upload-drop border border-dashed border-slate-700 rounded-lg p-3 text-center cursor-pointer">
+                                <label for="upload-img3" class="cursor-pointer block text-[10px] text-slate-400">
+                                    <i class="fa-solid fa-cloud-arrow-up text-indigo-400 text-base mb-0.5 block"></i> อัปโหลดรูปที่ 3
+                                </label>
+                                <input type="file" id="upload-img3" accept="image/*,.heic,.heif" class="hidden">
+                            </div>
+                            <div id="preview-container-3" class="hidden relative rounded-lg overflow-hidden border border-slate-700 aspect-[4/3] bg-slate-900">
+                                <img id="preview-thumb-3" src="" class="w-full h-full object-cover" alt="Preview 3">
+                                <button type="button" onclick="resetSlot(3)" class="absolute top-1 right-1 bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px]"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <div id="info-img3" class="text-[10px] text-slate-400 hidden flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-500"></i><span>พร้อมใช้งาน</span></div>
+                        </div>
+
+                        <div class="slot-card slot-card-4 bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                            <span class="text-xs font-bold text-slate-300 flex items-center justify-between">
+                                <span>รูปที่ 4</span>
+                                <button id="btn-remove-img4" class="text-[10px] text-red-400 hidden">ลบ</button>
+                            </span>
+                            <div id="upload-box-4" class="upload-drop border border-dashed border-slate-700 rounded-lg p-3 text-center cursor-pointer">
+                                <label for="upload-img4" class="cursor-pointer block text-[10px] text-slate-400">
+                                    <i class="fa-solid fa-cloud-arrow-up text-indigo-400 text-base mb-0.5 block"></i> อัปโหลดรูปที่ 4
+                                </label>
+                                <input type="file" id="upload-img4" accept="image/*,.heic,.heif" class="hidden">
+                            </div>
+                            <div id="preview-container-4" class="hidden relative rounded-lg overflow-hidden border border-slate-700 aspect-[4/3] bg-slate-900">
+                                <img id="preview-thumb-4" src="" class="w-full h-full object-cover" alt="Preview 4">
+                                <button type="button" onclick="resetSlot(4)" class="absolute top-1 right-1 bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px]"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <div id="info-img4" class="text-[10px] text-slate-400 hidden flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-500"></i><span>พร้อมใช้งาน</span></div>
+                        </div>
+
+                        <div class="slot-card slot-card-5 bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                            <span class="text-xs font-bold text-slate-300 flex items-center justify-between">
+                                <span>รูปที่ 5</span>
+                                <button id="btn-remove-img5" class="text-[10px] text-red-400 hidden">ลบ</button>
+                            </span>
+                            <div id="upload-box-5" class="upload-drop border border-dashed border-slate-700 rounded-lg p-3 text-center cursor-pointer">
+                                <label for="upload-img5" class="cursor-pointer block text-[10px] text-slate-400">
+                                    <i class="fa-solid fa-cloud-arrow-up text-indigo-400 text-base mb-0.5 block"></i> อัปโหลดรูปที่ 5
+                                </label>
+                                <input type="file" id="upload-img5" accept="image/*,.heic,.heif" class="hidden">
+                            </div>
+                            <div id="preview-container-5" class="hidden relative rounded-lg overflow-hidden border border-slate-700 aspect-[4/3] bg-slate-900">
+                                <img id="preview-thumb-5" src="" class="w-full h-full object-cover" alt="Preview 5">
+                                <button type="button" onclick="resetSlot(5)" class="absolute top-1 right-1 bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px]"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <div id="info-img5" class="text-[10px] text-slate-400 hidden flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-500"></i><span>พร้อมใช้งาน</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-slate-800">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-calendar-days text-indigo-400 mr-2"></i> วันที่และเวลาปฏิบัติงาน
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                        <input type="date" id="event-date" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-3 font-semibold" />
+                        <input type="time" id="event-time" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-3 font-semibold" />
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-slate-800">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-building-shield text-indigo-400 mr-2"></i> ข้อมูลรายงาน
+                    </h3>
+                    <div>
+                        <label for="station-text" class="block text-xs text-slate-400 mb-1.5">ข้อความรายงาน</label>
+                        <input type="text" id="station-text" value="สถานีตำรวจภูธรกระทุ่มแบน เรียน ผู้บังคับบัญชา" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-bold"/>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs text-slate-400">ภายใต้การอำนวยการของ</label>
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1.5 cursor-pointer text-[10px] text-amber-300 font-bold">
+                                    <input type="checkbox" id="show-bk" class="w-3 h-3 rounded" style="accent-color:#f59e0b">
+                                    <span>บก.</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 cursor-pointer text-[10px] text-slate-400">
+                                    <input type="checkbox" id="show-commanders" checked class="w-3 h-3 rounded">
+                                    <span>แสดง</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div id="commanders-list-container" class="space-y-2 bg-slate-950 p-3 rounded-xl border border-slate-800"></div>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-slate-800">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-people-group text-indigo-400 mr-2"></i> ข้อมูลมอบหมาย & รายงานผล
+                        </h3>
+                        <label class="flex items-center gap-1.5 cursor-pointer text-[10px] text-slate-400">
+                            <input type="checkbox" id="show-assignment-report" checked class="w-3 h-3 rounded">
+                            <span>แสดง</span>
+                        </label>
+                    </div>
+                    <select id="patrol-select" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-semibold"></select>
+                    <div id="operators-list" class="space-y-2 bg-slate-950 p-3 rounded-xl border border-slate-800"></div>
+                    <div id="standard-report-opts" class="space-y-2">
+                        <label class="block text-xs text-slate-400">เลือกผลการปฏิบัติสำเร็จรูป</label>
+                        <div id="report-options-container" class="space-y-2 bg-slate-950 p-3 rounded-xl border border-slate-800"></div>
+                    </div>
+
+                    <div id="arrest-mode-ui" class="hidden space-y-4">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                                <span class="text-xs font-bold text-slate-300">แบบฟอร์มผู้ต้องหา</span>
+                                <button type="button" onclick="addSuspect()" class="text-[10px] bg-indigo-600 text-white px-2 py-1 rounded">เพิ่มผู้ต้องหา</button>
+                            </div>
+                            <div id="suspects-list" class="space-y-3"></div>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                                <span class="text-xs font-bold text-slate-300">ของกลาง</span>
+                                <button type="button" onclick="addEvidence()" class="text-[10px] bg-indigo-600 text-white px-2 py-1 rounded">เพิ่มรายการ</button>
+                            </div>
+                            <div id="evidences-list" class="space-y-3"></div>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                                <span class="text-xs font-bold text-slate-300">ข้อกล่าวหา</span>
+                                <button type="button" onclick="addCharge()" class="text-[10px] bg-indigo-600 text-white px-2 py-1 rounded">เพิ่มข้อกล่าวหา</button>
+                            </div>
+                            <div id="charges-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <div id="daily-mode-ui" class="hidden space-y-4">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                            <span class="text-xs font-bold text-slate-300 block border-b border-slate-800 pb-2">ผลการปฏิบัติ (ระบุเป็นตัวเลข)</span>
+                            <div id="daily-num-list" class="space-y-2"></div>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                                <span class="text-xs font-bold text-slate-300">ผลจับกุม</span>
+                                <button type="button" onclick="addDailyArrest()" class="text-[10px] bg-indigo-600 text-white px-2 py-1 rounded">เพิ่มรายการจับกุม</button>
+                            </div>
+                            <div id="daily-arrests-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs text-slate-400">รายงานผลการปฏิบัติเพิ่มเติม</label>
+                            <label class="flex items-center gap-1.5 cursor-pointer text-[10px] text-slate-400">
+                                <input type="checkbox" id="show-report-heading" checked class="w-3 h-3 rounded">
+                                <span>แสดง</span>
+                            </label>
+                        </div>
+                        <textarea id="report-text-area" rows="5" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-semibold" placeholder="พิมพ์บันทึกผลการปฏิบัติอื่นๆ เพิ่มเติม..."></textarea>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-slate-800">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-map-location-dot text-indigo-400 mr-2"></i> สถานที่
+                    </h3>
+                    <select id="location-mode-select" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-semibold">
+                        <option value="normal">ในเขตรับผิดชอบ (เลือกตำบล)</option>
+                        <option value="outside">จับนอกเขตรับผิดชอบ (กรอกรายละเอียด)</option>
+                    </select>
+                    <div id="normal-location-box" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                        <input type="text" id="workplace-input" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-semibold" placeholder="ระบุ เช่น ตลาดสด, ธนาคาร" />
+                        <select id="subdistrict-select" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-semibold">
+                            <option value="ตลาดกระทุ่มแบน">ตลาดกระทุ่มแบน</option>
+                            <option value="อ้อมน้อย">อ้อมน้อย</option>
+                            <option value="คลองมะเดื่อ">คลองมะเดื่อ</option>
+                            <option value="สวนหลวง">สวนหลวง</option>
+                            <option value="ท่าไม้">ท่าไม้</option>
+                            <option value="หนองนกไข่">หนองนกไข่</option>
+                            <option value="บางยาง">บางยาง</option>
+                            <option value="แคราย">แคราย</option>
+                            <option value="ท่าเสา">ท่าเสา</option>
+                            <option value="ดอนไก่ดี">ดอนไก่ดี</option>
+                        </select>
+                    </div>
+                    <div id="outside-location-box" class="hidden space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="out-place" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-semibold" placeholder="ชื่อสถานที่">
+                            <input type="text" id="out-subdistrict" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-semibold" placeholder="ตำบล">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="out-district" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-semibold" placeholder="อำเภอ">
+                            <input type="text" id="out-province" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-semibold" placeholder="จังหวัด">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mobile-action-bar pt-5 sm:pt-6 border-t border-slate-800 space-y-3">
+                <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                    <button type="button" id="btn-download-jpg" class="w-full py-3.5 px-2 text-white text-xs font-bold rounded-xl shadow-lg flex items-center justify-center gap-1.5"><span class="btn-icon btn-icon-download"><i class="fa-solid fa-cloud-arrow-down"></i></span><span>ดาวน์โหลด JPG</span></button>
+                    <button type="button" id="btn-copy-line" class="w-full py-3.5 px-2 text-white text-xs font-bold rounded-xl shadow-lg flex items-center justify-center gap-1.5"><span class="btn-icon btn-icon-copy"><i class="fa-solid fa-copy"></i></span><span>คัดลอกข้อความ</span></button>
+                    <button type="button" id="btn-share-line" class="w-full py-3.5 px-2 text-white text-xs font-bold rounded-xl shadow-lg flex items-center justify-center gap-1.5" onclick="openLine()"><span class="btn-icon btn-icon-line"><i class="fa-brands fa-line"></i></span><span>แชร์เข้า LINE</span></button>
+                </div>
+                <button type="button" id="btn-reset-all" class="w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-lg flex items-center justify-center gap-2"><i class="fa-solid fa-rotate-left"></i><span>RESET ล้างค่าแบบฟอร์มทั้งหมด</span></button>
+            </div>
+        </div>
+    </main>
+
+    <canvas id="hidden-canvas" width="1240" height="1754"></canvas>
+
+    <footer class="bg-slate-950 text-slate-500 text-center py-4 border-t border-slate-800 text-xs">
+        &copy; 2569 TE@M Dev: <span class="text-amber-300 font-semibold">✨ Version : 2.54 (Cloudflare) 🎉</span>
+    </footer>
+
+    <script>
+        // ตั้งค่า URL ภาพพื้นหลังเริ่มต้น (เปลี่ยนเป็นไฟล์ในโฟลเดอร์โปรเจกต์ได้ เช่น './bg.jpg')
+        const DEFAULT_BG_URL = '';
+        const BG_STORAGE_KEY = 'cf_rwuso_bg_dataurl_v1';
+
+        const defaultData = {
+            commanders: [
+                { id: "cmd-p1", short: "พล.ต.ต.ธีระเดช อธิภัคกุล", full: "พล.ต.ต.ธีระเดช อธิภัคกุล ผบก.ภ.จว.สมุทรสาคร" },
+                { id: "cmd-p2", short: "พ.ต.อ.ภคิน ศิวเมธากุล", full: "พ.ต.อ.ภคิน ศิวเมธากุล รอง ผบก.ภ.จว.สมุทรสาคร" },
+                { id: "cmd-p3", short: "พ.ต.อ.ธิติพงศ์ ภิวัฒน์วุฒิกุล", full: "พ.ต.อ.ธิติพงศ์ ภิวัฒน์วุฒิกุล รอง ผบก.ภ.จว.สมุทรสาคร" },
+                { id: "cmd-p4", short: "พ.ต.อ.จรรยวรรธน์ วิเศษชูชาติกุล", full: "พ.ต.อ.จรรยวรรธน์ วิเศษชูชาติกุล รอง ผบก.ภ.จว.สมุทรสาคร" },
+                { id: "cmd-p5", short: "พ.ต.อ.รณกร ประคองศรี", full: "พ.ต.อ.รณกร ประคองศรี รอง ผบก.ภ.จว.สมุทรสาคร" },
+                { id: "cmd-p6", short: "พ.ต.อ.อดุลชัย เผ่าพันธุ์ศร", full: "พ.ต.อ.อดุลชัย เผ่าพันธุ์ศร รอง ผบก.ภ.จว.สมุทรสาคร" },
+                { id: "cmd-p7", short: "พ.ต.อ.พิเชษฐ์พงศ์ แจ้งค้ายคม", full: "พ.ต.อ.พิเชษฐ์พงศ์ แจ้งค้ายคม รอง ผบก.ภ.จว.สมุทรสาคร" },
+                { id: "cmd-0", short: "พ.ต.อ.พศพงศ์ มณฑา", full: "พ.ต.อ.พศพงศ์ มณฑา ผกก.สภ.กระทุ่มแบน" },
+                { id: "cmd-1", short: "พ.ต.ท.ปรัชญา เตชะ", full: "พ.ต.ท.ปรัชญา เตชะ รอง ผกก.ป.สภ.กระทุ่มแบน" },
+                { id: "cmd-2", short: "พ.ต.ท.สมัชชา มหาพรหม", full: "พ.ต.ท.สมัชชา มหาพรหม รอง ผกก.สส.สภ.กระทุ่มแบน" },
+                { id: "cmd-3", short: "พ.ต.ท.สุคนธ์ สงสกุล", full: "พ.ต.ท.สุคนธ์ สงสกุล รอง ผกก.(สอบสวน) สภ.กระทุ่มแบน" },
+                { id: "cmd-4", short: "พ.ต.ท.ไพรัตน์ ดีไร่", full: "พ.ต.ท.ไพรัตน์ ดีไร่ รอง ผกก.(สอบสวน) สภ.กระทุ่มแบน" },
+                { id: "cmd-5", short: "พ.ต.ท.อนุชา ผลอินทร์", full: "พ.ต.ท.อนุชา ผลอินทร์ สวป.(ชส.) สภ.กระทุ่มแบน" },
+                { id: "cmd-6", short: "พ.ต.ท.ณรงค์กรณ์ ทุมวัน", full: "พ.ต.ท.ณรงค์กรณ์ ทุมวัน สวป.สภ.กระทุ่มแบน" },
+                { id: "cmd-7", short: "พ.ต.ท.อาคม ตาใคร้", full: "พ.ต.ท.อาคม ตาใคร้ สว.อก.สภ.กระทุ่มแบน" },
+                { id: "cmd-8", short: "พ.ต.ท.สุเชาว์ เหมือนมิ่ง", full: "พ.ต.ท.สุเชาว์ เหมือนมิ่ง สว.สส.สภ.กระทุ่มแบน" },
+                { id: "cmd-9", short: "พ.ต.ต.พงษ์พัฒน์ ทองเกิดหลวง", full: "พ.ต.ต.พงษ์พัฒน์ ทองเกิดหลวง สว.สส.สภ.กระทุ่มแบน" }
+            ],
+            patrols: [
+                "รอง ผกก.ป.สภ.กระทุ่มแบน","สวป.สภ.กระทุ่มแบน","ร้อยเวรกระทุ่มแบน 20","สายตรวจสายห้า","สายตรวจกิตติพร","สายตรวจสายสี่",
+                "สายตรวจสวนหลวง","สายตรวจแคราย","สายตรวจคลองมะเดื่อ","สายตรวจท่าเสา","สายตรวจหนองนกไข่","สายตรวจคลองแค",
+                "สายตรวจรถจักรยานยนต์ 121","สายตรวจรถจักรยานยนต์ 122","สายตรวจรถจักรยานยนต์ 123","สายตรวจรถจักรยานยนต์ 124",
+                "สายตรวจรถจักรยานยนต์ 125","สายตรวจรถจักรยานยนต์ 126","สายตรวจรถจักรยานยนต์ 127","สายตรวจรถจักรยานยนต์ 128",
+                "เจ้าหน้าที่ตำรวจจราจร","ชุดสืบสวน 1","ชุดสืบสวน 2"
+            ],
+            operators: {
+                "รอง ผกก.ป.สภ.กระทุ่มแบน": [
+                    {short: "พ.ต.ท.ปรัชญา เตชะ", full: "พ.ต.ท.ปรัชญา เตชะ รอง ผกก.ป.สภ.กระทุ่มแบน"},
+                    {short: "พ.ต.ท.อนุชา ผลอินทร์", full: "พ.ต.ท.อนุชา ผลอินทร์ สวป.(ชส.) สภ.กระทุ่มแบน"},
+                    {short: "พ.ต.ท.ณรงค์กรณ์ ทุมวัน", full: "พ.ต.ท.ณรงค์กรณ์ ทุมวัน สวป.สภ.กระทุ่มแบน"},
+                    {short: "ร้อยเวรกระทุ่มแบน 20", full: "ร้อยเวรกระทุ่มแบน 20"}
+                ],
+                "สวป.สภ.กระทุ่มแบน": [
+                    {short: "พ.ต.ท.อนุชา ผลอินทร์", full: "พ.ต.ท.อนุชา ผลอินทร์ สวป.(ชส.) สภ.กระทุ่มแบน ปฏิบัติหน้าที่ สวป.สภ.กระทุ่มแบน"},
+                    {short: "ร.ต.อ.วสันต์ โคจร", full: "ร.ต.อ.วสันต์ โคจร รอง สว.(ป.) สภ.กระทุ่มแบน"},
+                    {short: "ชุดมวลชนสัมพันธ์", full: "พร้อมชุดปฏิบัติการตำรวจชุมชนสัมพันธ์ สภ.กระทุ่มแบน"}
+                ]
+            },
+            reportOptions: [
+                { id: "opt-1", short: "ตรวจเยี่ยมประชาชน (Stop Walk & Talk)", full: "ออกตรวจเยี่ยมประชาชน Stop Walk & Talk พบปะ-พูดคุย รับฟังปัญหา เพื่อป้องกันอาชญากรรมในพื้นที่รับผิดชอบ", hasCount: false },
+                { id: "opt-2", short: "ประชาสัมพันธ์และให้ความรู้ภัยเทคโนโลยี", full: "ประชาสัมพันธ์ ให้ความรู้ เกี่ยวกับภัยอันตราย อาชญากรรมทางเทคโนโลยี รู้ทันกลโกงต่างๆ", hasCount: false },
+                { id: "opt-3", short: "ประชาสัมพันธ์แอปพลิเคชั่น Police Care", full: "ประชาสัมพันธ์ แอปพลิเคชั่น Police Care ของสำนักงานตำรวจแห่งชาติ", hasCount: false },
+                { id: "opt-4", short: "ป้องกันเหตุและประสานงานสถานศึกษา", full: "ป้องกันเหตุอาชญากรรม พร้อมประชาสัมพันธ์ ประสาน เจ้าหน้าที่รักษาความปลอดภัยของ สถานศึกษา", hasCount: false },
+                { id: "opt-5", short: "ป้องกันเหตุเกี่ยวกับทรัพย์ และอาชญากรรม", full: "ร่วมลงพื้นที่ตรวจสัมพันธ์และดูแลความสงบเรียบร้อย เพื่อป้องกันเหตุอาชญากรรมในพื้นที่", hasCount: false },
+                { id: "opt-8", short: "พบปะประชาชน", full: "พบปะประชาชน", hasCount: true }
+            ]
+        };
+
+        const appSettings = { stationName: "กระทุ่มแบน", district: "กระทุ่มแบน", province: "สมุทรสาคร" };
+        const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const getStationName = () => appSettings.stationName;
+        const getDistrictName = () => appSettings.district;
+        const getProvinceName = () => appSettings.province;
+        const getStationReportText = () => `สถานีตำรวจภูธร${getStationName()} เรียน ผู้บังคับบัญชา`;
+        const getProvinceHeaderText = () => `ตำรวจภูธรจังหวัด${getProvinceName()}`;
+        const getDutyText = (cmd) => /รอง\s*ผบก\./.test(cmd.full) ? `(นายตำรวจเวรอำนวยการชั้นผู้ใหญ่ ภ.จว.${getProvinceName()})` : (/รอง\s*ผกก\./.test(cmd.full) ? `(นายตำรวจเวรอำนวยการชั้นผู้ใหญ่ สภ.${getStationName()})` : '');
+
+        const canvas = document.getElementById('hidden-canvas');
+        const ctx = canvas.getContext('2d');
+        const previewImg = document.getElementById('preview-image');
+        const loader = document.getElementById('loader');
+        const textInput = document.getElementById('text-input');
+        const patrolSelect = document.getElementById('patrol-select');
+        const reportTextArea = document.getElementById('report-text-area');
+
+        let bgImage = new Image();
+        let bgLoaded = false;
+        const slotMap = {1:{element:null,active:false,url:null,cropPos:{x:50,y:50},frame:null},2:{element:null,active:false,url:null,cropPos:{x:50,y:50},frame:null},3:{element:null,active:false,url:null,cropPos:{x:50,y:50},frame:null},4:{element:null,active:false,url:null,cropPos:{x:50,y:50},frame:null},5:{element:null,active:false,url:null,cropPos:{x:50,y:50},frame:null}};
+        let manualAdditionalText = '';
+        let currentHeaderSize = 36, currentContentSize = 30, contentSizeUserSet = false, headerSizeUserSet = false, visitAutoHeaderSize = null, lastHeaderFontSize = 36, lastContentFontSize = 30, lastImageFrames = [];
+
+        const drawFallbackBg = () => {
+            const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            g.addColorStop(0, '#1e1b4b');
+            g.addColorStop(0.5, '#0f172a');
+            g.addColorStop(1, '#172554');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        };
+
+        const loadBackgroundSrc = (src, label) => {
+            bgLoaded = false;
+            if (!src) {
+                if (loader) loader.classList.add('opacity-0');
+                drawCanvas();
+                return;
+            }
+            if (loader) loader.classList.remove('opacity-0');
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => {
+                bgImage = img;
+                bgLoaded = true;
+                if (loader) loader.classList.add('opacity-0');
+                const st = document.getElementById('bg-status-text');
+                if (st && label) st.textContent = label;
+                drawCanvas();
+            };
+            img.onerror = () => {
+                bgLoaded = false;
+                if (loader) loader.classList.add('opacity-0');
+                drawCanvas();
+            };
+            img.src = src;
+        };
+
+        const initBackground = () => {
+            try {
+                const saved = localStorage.getItem(BG_STORAGE_KEY);
+                if (saved) { loadBackgroundSrc(saved, 'กำลังใช้ภาพพื้นหลังที่อัปโหลดไว้ในเครื่อง'); return; }
+            } catch (_) {}
+            if (DEFAULT_BG_URL) loadBackgroundSrc(DEFAULT_BG_URL, 'กำลังใช้ภาพพื้นหลังเริ่มต้น');
+            else { if (loader) loader.classList.add('opacity-0'); drawCanvas(); }
+        };
+
+        document.getElementById('upload-bg').addEventListener('change', (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = String(reader.result || '');
+                try { localStorage.setItem(BG_STORAGE_KEY, dataUrl); } catch (_) {}
+                loadBackgroundSrc(dataUrl, `พื้นหลัง: ${f.name}`);
+            };
+            reader.readAsDataURL(f);
+        });
+
+        document.getElementById('btn-clear-bg').addEventListener('click', () => {
+            try { localStorage.removeItem(BG_STORAGE_KEY); } catch (_) {}
+            bgLoaded = false;
+            document.getElementById('bg-status-text').textContent = 'กลับไปใช้พื้นหลังเริ่มต้น';
+            drawCanvas();
+        });
+
+        const BK_IDS = ["cmd-p1","cmd-p2","cmd-p3","cmd-p4","cmd-p5","cmd-p6","cmd-p7","cmd-p8","cmd-p9"];
+        const toggleBk = () => {
+            const show = !!document.getElementById('show-bk')?.checked;
+            BK_IDS.forEach(id => {
+                const cb = document.getElementById(id);
+                if (!cb) return;
+                const row = cb.closest('.flex-wrap') || cb.parentElement;
+                if (!show) cb.checked = false;
+                cb.disabled = !show;
+                if (row) row.style.display = show ? '' : 'none';
+            });
+        };
+
+        const renderCommanders = () => {
+            const box = document.getElementById('commanders-list-container');
+            box.innerHTML = defaultData.commanders.map(cmd => {
+                const duty = getDutyText(cmd);
+                return `<div class="flex flex-wrap items-start gap-x-3 gap-y-1">
+                    <label class="flex items-start gap-2 text-xs text-slate-300 cursor-pointer">
+                        <input type="checkbox" id="${escapeHtml(cmd.id)}" ${cmd.id === 'cmd-0' ? 'checked' : ''} data-full="${escapeHtml(cmd.full)}" class="cmd-checkbox mt-0.5 w-4 h-4 rounded">
+                        <span>${escapeHtml(cmd.short)}</span>
+                    </label>
+                    ${duty ? `<label class="flex items-center gap-1 text-[11px] text-amber-300 cursor-pointer"><input type="checkbox" class="duty-checkbox w-3.5 h-3.5" data-for="${escapeHtml(cmd.id)}" data-duty="${escapeHtml(duty)}"><span>เวร อก.</span></label>` : ''}
+                </div>`;
+            }).join('');
+            box.querySelectorAll('.cmd-checkbox').forEach(cb => cb.addEventListener('change', drawCanvas));
+            box.querySelectorAll('.duty-checkbox').forEach(dc => dc.addEventListener('change', () => {
+                if (dc.checked) { const p = document.getElementById(dc.dataset.for); if (p) p.checked = true; }
+                drawCanvas();
+            }));
+            toggleBk();
+        };
+
+        const renderPatrols = () => {
+            patrolSelect.innerHTML = '';
+            defaultData.patrols.forEach(p => patrolSelect.add(new Option(p, p)));
+            updateOperatorsList();
+        };
+
+        const updateOperatorsList = () => {
+            const ops = defaultData.operators[patrolSelect.value] || [{ short: patrolSelect.value, full: patrolSelect.value }];
+            const list = document.getElementById('operators-list');
+            list.innerHTML = '';
+            ops.forEach((op, idx) => {
+                const lbl = document.createElement('label');
+                lbl.className = 'flex items-start gap-2 text-xs text-slate-300 cursor-pointer';
+                const cb = document.createElement('input');
+                cb.type = 'checkbox'; cb.className = 'operator-checkbox mt-0.5 w-4 h-4 rounded';
+                cb.value = op.full; cb.checked = idx === 0;
+                cb.addEventListener('change', drawCanvas);
+                const sp = document.createElement('span'); sp.textContent = op.short;
+                lbl.append(cb, sp); list.appendChild(lbl);
+            });
+            drawCanvas();
+        };
+
+        const renderReportOptions = () => {
+            const box = document.getElementById('report-options-container');
+            box.innerHTML = defaultData.reportOptions.map(opt => opt.hasCount
+                ? `<div class="flex items-center gap-2 text-xs"><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="${escapeHtml(opt.full)}" data-has-count="true" class="report-opt-checkbox w-4 h-4"><span>${escapeHtml(opt.short)}</span></label><input type="number" class="opt-count-input w-16 bg-slate-900 border border-slate-700 rounded p-1 text-center" value="10" min="0"><span class="text-slate-400">คน</span></div>`
+                : `<label class="flex items-start gap-2 text-xs cursor-pointer"><input type="checkbox" value="${escapeHtml(opt.full)}" class="report-opt-checkbox mt-0.5 w-4 h-4"><span>${escapeHtml(opt.short)}</span></label>`
+            ).join('');
+            box.querySelectorAll('.report-opt-checkbox,.opt-count-input').forEach(el => { el.addEventListener('change', updateReportTextArea); el.addEventListener('input', updateReportTextArea); });
+        };
+
+        const updateReportTextArea = () => {
+            const selected = [];
+            document.querySelectorAll('.report-opt-checkbox:checked').forEach(cb => {
+                if (cb.dataset.hasCount === 'true') {
+                    const cnt = cb.parentElement.nextElementSibling?.value || '0';
+                    selected.push(`${cb.value} จำนวน ${cnt} คน`);
+                } else selected.push(cb.value);
+            });
+            const base = selected.join(' ');
+            reportTextArea.value = (base + (base && manualAdditionalText ? ' ' : '') + manualAdditionalText.trim()).trim();
+            drawCanvas();
+        };
+
+        const wrapText = (text, maxWidth, fontSpec) => {
+            ctx.save(); ctx.font = fontSpec;
+            const seg = (typeof Intl !== 'undefined' && Intl.Segmenter) ? [...new Intl.Segmenter('th', { granularity: 'word' }).segment(text)].map(x => x.segment) : [...text];
+            const lines = []; let cur = '';
+            for (const s of seg) {
+                if (s === '\n') { lines.push(cur.trimEnd()); cur = ''; continue; }
+                const test = cur + s;
+                if (ctx.measureText(test).width > maxWidth && cur.trim() !== '') { lines.push(cur.trimEnd()); cur = s.trimStart(); }
+                else cur = test;
+            }
+            if (cur) lines.push(cur.trimEnd());
+            ctx.restore();
+            return lines;
+        };
+
+        const getThaiDateString = (d) => {
+            if (!d) return '';
+            const [y, m, day] = d.split('-').map(Number);
+            const months = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+            return `${day} ${months[m - 1]} ${y + 543}`;
+        };
+
+        const renderCanvas = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (bgLoaded && bgImage.complete) ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
+            else drawFallbackBg();
+
+            const headerText = textInput.value.trim();
+            let y = 180;
+            if (headerText) {
+                ctx.save();
+                ctx.fillStyle = '#7A111A';
+                ctx.fillRect(40, y - 40, 1160, 86);
+                ctx.strokeStyle = '#FFD700'; ctx.lineWidth = 3; ctx.strokeRect(40, y - 40, 1160, 86);
+                ctx.fillStyle = '#fff'; ctx.font = `bold ${currentHeaderSize}px 'Noto Sans Thai', sans-serif`;
+                ctx.textBaseline = 'middle'; ctx.fillText(headerText, 76, y + 3);
+                ctx.restore();
+                y += 54;
+            }
+
+            const activeSlots = [1,2,3,4,5].map(i => slotMap[i]).filter(s => s.active && s.element);
+            lastImageFrames = [];
+            if (activeSlots.length > 0) {
+                const boxH = 540;
+                ctx.save();
+                ctx.fillStyle = 'rgba(255,251,230,0.92)';
+                ctx.fillRect(40, y, 1160, boxH);
+                ctx.strokeStyle = '#FFD700'; ctx.lineWidth = 3; ctx.strokeRect(40, y, 1160, boxH);
+                const gap = 12, innerW = 1112, w = (innerW - gap * (activeSlots.length - 1)) / activeSlots.length;
+                activeSlots.forEach((slot, idx) => {
+                    const dx = 64 + idx * (w + gap), dy = y + 24, dh = boxH - 48;
+                    lastImageFrames.push({ slot, x: dx, y: dy, w, h: dh });
+                    const img = slot.element, sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+                    const ratio = w / dh, curRatio = sw / sh;
+                    let sx=0, sy=0, sW=sw, sH=sh;
+                    if (curRatio > ratio) { sH = sh; sW = sh * ratio; sx = (sw - sW) * (slot.cropPos.x / 100); }
+                    else { sW = sw; sH = sw / ratio; sy = (sh - sH) * (slot.cropPos.y / 100); }
+                    ctx.drawImage(img, sx, sy, sW, sH, dx, dy, w, dh);
+                });
+                ctx.restore();
+                y += boxH + 20;
+            }
+
+            const lines = [];
+            const dv = document.getElementById('event-date').value, tv = document.getElementById('event-time').value;
+            if (dv || tv) lines.push(`📆 วันที่ ${getThaiDateString(dv)}   🕒 เวลา ${tv} น.`);
+            const cmds = [...document.querySelectorAll('.cmd-checkbox:checked')].map(cb => {
+                const duty = document.querySelector(`.duty-checkbox[data-for="${cb.id}"]`);
+                return `▪ ${cb.dataset.full}${duty?.checked ? ' ' + duty.dataset.duty : ''}`;
+            });
+            if (cmds.length) {
+                if (document.getElementById('show-commanders').checked) lines.push('🎖️ ภายใต้การอำนวยการของ');
+                lines.push(...cmds);
+            }
+            const ops = [...document.querySelectorAll('.operator-checkbox:checked')].map(cb => cb.value);
+            if (patrolSelect.value) {
+                if (document.getElementById('show-assignment-report').checked) lines.push(`👮🏻‍♂️ มอบหมายสั่งการให้: ${patrolSelect.value}`);
+                ops.forEach(o => lines.push(`▪ ${o}`));
+            }
+            if (reportTextArea.value.trim()) lines.push(`🚨 ผลการปฏิบัติ: ${reportTextArea.value.trim()}`);
+            const sd = document.getElementById('subdistrict-select').value, wp = document.getElementById('workplace-input').value.trim();
+            lines.push(`🗺️ ${wp ? wp + ' ' : ''}ต.${sd} อ.${getDistrictName()} จ.${getProvinceName()}`);
+
+            const wrapped = lines.flatMap(l => wrapText(l, 1080, `${currentContentSize}px 'Noto Sans Thai', sans-serif`));
+            const boxH = Math.max(160, wrapped.length * Math.round(currentContentSize * 1.4) + 50);
+            ctx.save();
+            ctx.fillStyle = 'rgba(255,251,230,0.92)';
+            ctx.fillRect(40, y, 1160, boxH);
+            ctx.strokeStyle = '#FFD700'; ctx.lineWidth = 3; ctx.strokeRect(40, y, 1160, boxH);
+            ctx.fillStyle = '#000'; ctx.font = `${currentContentSize}px 'Noto Sans Thai', sans-serif`; ctx.textBaseline = 'top';
+            wrapped.forEach((ln, i) => ctx.fillText(ln, 76, y + 25 + i * Math.round(currentContentSize * 1.4)));
+            ctx.restore();
+
+            lastHeaderFontSize = currentHeaderSize;
+            lastContentFontSize = currentContentSize;
+            document.getElementById('header-font-size-display').textContent = `${lastHeaderFontSize}px`;
+            document.getElementById('font-size-display').textContent = `${lastContentFontSize}px`;
+        };
+
+        let rafId = null, previewUrl = null;
+        const drawCanvas = () => {
+            if (rafId) return;
+            rafId = requestAnimationFrame(() => {
+                rafId = null;
+                renderCanvas();
+                canvas.toBlob((blob) => {
+                    if (!blob) return;
+                    const u = URL.createObjectURL(blob);
+                    previewImg.src = u;
+                    if (previewUrl) URL.revokeObjectURL(previewUrl);
+                    previewUrl = u;
+                }, 'image/jpeg', 0.85);
+            });
+        };
+
+        const handleImageUpload = (file, slotNum) => {
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                const slot = slotMap[slotNum];
+                if (slot.url) URL.revokeObjectURL(slot.url);
+                slot.element = img; slot.active = true; slot.url = url; slot.cropPos = { x: 50, y: 50 };
+                document.getElementById(`upload-box-${slotNum}`).classList.add('hidden');
+                document.getElementById(`preview-thumb-${slotNum}`).src = url;
+                document.getElementById(`preview-container-${slotNum}`).classList.remove('hidden');
+                document.getElementById(`info-img${slotNum}`).classList.remove('hidden');
+                document.getElementById(`btn-remove-img${slotNum}`).classList.remove('hidden');
+                drawCanvas();
+            };
+            img.src = url;
+        };
+
+        window.resetSlot = (slotNum) => {
+            const slot = slotMap[slotNum];
+            if (slot.url) URL.revokeObjectURL(slot.url);
+            slot.element = null; slot.active = false; slot.url = null;
+            document.getElementById(`upload-img${slotNum}`).value = '';
+            document.getElementById(`preview-container-${slotNum}`).classList.add('hidden');
+            document.getElementById(`upload-box-${slotNum}`).classList.remove('hidden');
+            document.getElementById(`info-img${slotNum}`).classList.add('hidden');
+            document.getElementById(`btn-remove-img${slotNum}`).classList.add('hidden');
+            drawCanvas();
+        };
+
+        [1,2,3,4,5].forEach(i => {
+            document.getElementById(`upload-img${i}`).addEventListener('change', e => { if (e.target.files[0]) handleImageUpload(e.target.files[0], i); });
+            document.getElementById(`btn-remove-img${i}`).addEventListener('click', () => resetSlot(i));
+        });
+
+        document.getElementById('header-select').addEventListener('change', e => {
+            if (e.target.value === 'custom') { textInput.classList.remove('hidden'); textInput.value = ''; textInput.focus(); }
+            else { textInput.classList.add('hidden'); textInput.value = e.target.value; }
+            const isArrest = textInput.value === 'รายงานผลการจับกุม', isDaily = textInput.value === 'รายงานผลการปฏิบัติประจำวัน';
+            document.getElementById('standard-report-opts').style.display = (isArrest || isDaily) ? 'none' : 'block';
+            document.getElementById('arrest-mode-ui').style.display = isArrest ? 'block' : 'none';
+            document.getElementById('daily-mode-ui').style.display = isDaily ? 'block' : 'none';
+            drawCanvas();
+        });
+
+        ['text-input','event-date','event-time','station-text','workplace-input','subdistrict-select','show-commanders','show-assignment-report','show-report-heading'].forEach(id => {
+            document.getElementById(id).addEventListener('input', drawCanvas);
+            document.getElementById(id).addEventListener('change', drawCanvas);
+        });
+        document.getElementById('show-bk').addEventListener('change', () => { toggleBk(); drawCanvas(); });
+        patrolSelect.addEventListener('change', updateOperatorsList);
+        reportTextArea.addEventListener('input', () => { manualAdditionalText = reportTextArea.value; drawCanvas(); });
+
+        document.getElementById('btn-header-increase').addEventListener('click', () => { currentHeaderSize = Math.min(54, currentHeaderSize + 2); drawCanvas(); });
+        document.getElementById('btn-header-decrease').addEventListener('click', () => { currentHeaderSize = Math.max(20, currentHeaderSize - 2); drawCanvas(); });
+        document.getElementById('btn-content-increase').addEventListener('click', () => { currentContentSize = Math.min(48, currentContentSize + 2); drawCanvas(); });
+        document.getElementById('btn-content-decrease').addEventListener('click', () => { currentContentSize = Math.max(16, currentContentSize - 2); drawCanvas(); });
+
+        const buildReportText = () => {
+            const cmds = [...document.querySelectorAll('.cmd-checkbox:checked')].map(cb => ` - ${cb.dataset.full}`);
+            const ops = [...document.querySelectorAll('.operator-checkbox:checked')].map(cb => ` - ${cb.value}`);
+            const sd = document.getElementById('subdistrict-select').value, wp = document.getElementById('workplace-input').value.trim();
+            return [
+                getProvinceHeaderText(),
+                document.getElementById('station-text').value.trim(),
+                `วันที่ ${getThaiDateString(document.getElementById('event-date').value)} เวลา ${document.getElementById('event-time').value} น.`,
+                cmds.length ? `ภายใต้การอำนวยการของ\n${cmds.join('\n')}` : '',
+                `มอบหมายสั่งการให้: ${patrolSelect.value}\n${ops.join('\n')}`,
+                reportTextArea.value.trim() ? `ผลการปฏิบัติ: ${reportTextArea.value.trim()}` : '',
+                `สถานที่: ${wp ? wp + ' ' : ''}ต.${sd} อ.${getDistrictName()} จ.${getProvinceName()}`,
+                'จึงเรียนมาเพื่อโปรดทราบ'
+            ].filter(Boolean).join('\n\n');
+        };
+
+        document.getElementById('btn-copy-line').addEventListener('click', async () => {
+            await navigator.clipboard.writeText(buildReportText());
+            Swal.fire({ icon: 'success', title: 'คัดลอกสำเร็จ!', timer: 1500, showConfirmButton: false });
+        });
+
+        window.openLine = () => {
+            window.open('https://line.me/R/msg/text/?' + encodeURIComponent(buildReportText()), '_blank', 'noopener,noreferrer');
+        };
+
+        document.getElementById('btn-download-jpg').addEventListener('click', () => {
+            if (![1,2,3,4,5].some(i => slotMap[i].active)) {
+                Swal.fire({ icon: 'warning', title: 'แจ้งเตือน', text: 'กรุณาอัปโหลดรูปภาพอย่างน้อย 1 รูป' });
+                return;
+            }
+            renderCanvas();
+            canvas.toBlob((blob) => {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `#SM54D2U_R-วุโสOK-${Date.now()}.jpg`;
+                a.click();
+            }, 'image/jpeg', 0.92);
+        });
+
+        document.getElementById('btn-reset-all').addEventListener('click', () => location.reload());
+
+        window.onload = () => {
+            const now = new Date();
+            document.getElementById('event-date').value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+            document.getElementById('event-time').value = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+            renderCommanders();
+            renderPatrols();
+            renderReportOptions();
+            initBackground();
+        };
+    </script>
+</body>
+</html>
