@@ -129,84 +129,6 @@
                     <p id="bg-status-text" class="text-[11px] text-slate-400">พื้นหลังเริ่มต้น: /images/1page_bg.png</p>
                 </div>
 
-                <!-- Event Images (Slots 1-5) -->
-                <div class="space-y-3 pt-4 border-t border-slate-800">
-                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center">
-                        <i class="fa-solid fa-images text-indigo-400 mr-2"></i> รูปภาพประกอบ (สูงสุด 5 รูป)
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="slot-card-1 bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
-                            <div class="flex items-center justify-between text-[11px] text-slate-400">
-                                <span>ภาพที่ 1 <span id="info-img1" class="hidden text-emerald-400">(พร้อม)</span></span>
-                                <button type="button" id="btn-remove-img1" class="hidden text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
-                            </div>
-                            <label id="upload-box-1" class="block cursor-pointer border border-dashed border-slate-700 hover:border-indigo-500 rounded-lg p-4 text-center text-xs text-slate-400">
-                                <i class="fa-solid fa-plus mb-1 block"></i> เลือกรูป
-                                <input type="file" id="upload-img1" accept="image/*" class="hidden">
-                            </label>
-                            <div id="preview-container-1" class="hidden rounded-lg overflow-hidden border border-slate-800" style="aspect-ratio: 16 / 9;">
-                                <img id="preview-thumb-1" class="w-full h-full object-cover" alt="ภาพที่ 1">
-                            </div>
-                        </div>
-
-                        <div class="slot-card-2 bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
-                            <div class="flex items-center justify-between text-[11px] text-slate-400">
-                                <span>ภาพที่ 2 <span id="info-img2" class="hidden text-emerald-400">(พร้อม)</span></span>
-                                <button type="button" id="btn-remove-img2" class="hidden text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
-                            </div>
-                            <label id="upload-box-2" class="block cursor-pointer border border-dashed border-slate-700 hover:border-indigo-500 rounded-lg p-4 text-center text-xs text-slate-400">
-                                <i class="fa-solid fa-plus mb-1 block"></i> เลือกรูป
-                                <input type="file" id="upload-img2" accept="image/*" class="hidden">
-                            </label>
-                            <div id="preview-container-2" class="hidden rounded-lg overflow-hidden border border-slate-800 aspect-video">
-                                <img id="preview-thumb-2" class="w-full h-full object-cover" alt="ภาพที่ 2">
-                            </div>
-                        </div>
-
-                        <div class="slot-card-3 bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
-                            <div class="flex items-center justify-between text-[11px] text-slate-400">
-                                <span>ภาพที่ 3 <span id="info-img3" class="hidden text-emerald-400">(พร้อม)</span></span>
-                                <button type="button" id="btn-remove-img3" class="hidden text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
-                            </div>
-                            <label id="upload-box-3" class="block cursor-pointer border border-dashed border-slate-700 hover:border-indigo-500 rounded-lg p-4 text-center text-xs text-slate-400">
-                                <i class="fa-solid fa-plus mb-1 block"></i> เลือกรูป
-                                <input type="file" id="upload-img3" accept="image/*" class="hidden">
-                            </label>
-                            <div id="preview-container-3" class="hidden rounded-lg overflow-hidden border border-slate-800 aspect-video">
-                                <img id="preview-thumb-3" class="w-full h-full object-cover" alt="ภาพที่ 3">
-                            </div>
-                        </div>
-
-                        <div class="slot-card-4 bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
-                            <div class="flex items-center justify-between text-[11px] text-slate-400">
-                                <span>ภาพที่ 4 <span id="info-img4" class="hidden text-emerald-400">(พร้อม)</span></span>
-                                <button type="button" id="btn-remove-img4" class="hidden text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
-                            </div>
-                            <label id="upload-box-4" class="block cursor-pointer border border-dashed border-slate-700 hover:border-indigo-500 rounded-lg p-4 text-center text-xs text-slate-400">
-                                <i class="fa-solid fa-plus mb-1 block"></i> เลือกรูป
-                                <input type="file" id="upload-img4" accept="image/*" class="hidden">
-                            </label>
-                            <div id="preview-container-4" class="hidden rounded-lg overflow-hidden border border-slate-800 aspect-video">
-                                <img id="preview-thumb-4" class="w-full h-full object-cover" alt="ภาพที่ 4">
-                            </div>
-                        </div>
-
-                        <div class="slot-card-5 sm:col-span-2 bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
-                            <div class="flex items-center justify-between text-[11px] text-slate-400">
-                                <span>ภาพที่ 5 <span id="info-img5" class="hidden text-emerald-400">(พร้อม)</span></span>
-                                <button type="button" id="btn-remove-img5" class="hidden text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
-                            </div>
-                            <label id="upload-box-5" class="block cursor-pointer border border-dashed border-slate-700 hover:border-indigo-500 rounded-lg p-4 text-center text-xs text-slate-400">
-                                <i class="fa-solid fa-plus mb-1 block"></i> เลือกรูป
-                                <input type="file" id="upload-img5" accept="image/*" class="hidden">
-                            </label>
-                            <div id="preview-container-5" class="hidden rounded-lg overflow-hidden border border-slate-800 aspect-video">
-                                <img id="preview-thumb-5" class="w-full h-full object-cover" alt="ภาพที่ 5">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Header & Commanders -->
                 <div class="space-y-4 pt-4 border-t border-slate-800">
                     <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center">
@@ -389,6 +311,84 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <input type="text" id="out-district" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-semibold" placeholder="อำเภอ">
                                 <input type="text" id="out-province" class="w-full bg-slate-950 border border-slate-800 text-slate-100 text-sm rounded-lg p-2.5 font-semibold" placeholder="จังหวัด">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Images (Slots 1-5) - Moved to end after details -->
+                <div class="space-y-3 pt-4 border-t border-slate-800">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-images text-indigo-400 mr-2"></i> รูปภาพประกอบ (สูงสุด 5 รูป)
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="slot-card-1 bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] text-slate-400">
+                                <span>ภาพที่ 1 <span id="info-img1" class="hidden text-emerald-400">(พร้อม)</span></span>
+                                <button type="button" id="btn-remove-img1" class="hidden text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            <label id="upload-box-1" class="block cursor-pointer border border-dashed border-slate-700 hover:border-indigo-500 rounded-lg p-4 text-center text-xs text-slate-400">
+                                <i class="fa-solid fa-plus mb-1 block"></i> เลือกรูป
+                                <input type="file" id="upload-img1" accept="image/*" class="hidden">
+                            </label>
+                            <div id="preview-container-1" class="hidden rounded-lg overflow-hidden border border-slate-800" style="aspect-ratio: 16 / 9;">
+                                <img id="preview-thumb-1" class="w-full h-full object-cover" alt="ภาพที่ 1">
+                            </div>
+                        </div>
+
+                        <div class="slot-card-2 bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] text-slate-400">
+                                <span>ภาพที่ 2 <span id="info-img2" class="hidden text-emerald-400">(พร้อม)</span></span>
+                                <button type="button" id="btn-remove-img2" class="hidden text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            <label id="upload-box-2" class="block cursor-pointer border border-dashed border-slate-700 hover:border-indigo-500 rounded-lg p-4 text-center text-xs text-slate-400">
+                                <i class="fa-solid fa-plus mb-1 block"></i> เลือกรูป
+                                <input type="file" id="upload-img2" accept="image/*" class="hidden">
+                            </label>
+                            <div id="preview-container-2" class="hidden rounded-lg overflow-hidden border border-slate-800 aspect-video">
+                                <img id="preview-thumb-2" class="w-full h-full object-cover" alt="ภาพที่ 2">
+                            </div>
+                        </div>
+
+                        <div class="slot-card-3 bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] text-slate-400">
+                                <span>ภาพที่ 3 <span id="info-img3" class="hidden text-emerald-400">(พร้อม)</span></span>
+                                <button type="button" id="btn-remove-img3" class="hidden text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            <label id="upload-box-3" class="block cursor-pointer border border-dashed border-slate-700 hover:border-indigo-500 rounded-lg p-4 text-center text-xs text-slate-400">
+                                <i class="fa-solid fa-plus mb-1 block"></i> เลือกรูป
+                                <input type="file" id="upload-img3" accept="image/*" class="hidden">
+                            </label>
+                            <div id="preview-container-3" class="hidden rounded-lg overflow-hidden border border-slate-800 aspect-video">
+                                <img id="preview-thumb-3" class="w-full h-full object-cover" alt="ภาพที่ 3">
+                            </div>
+                        </div>
+
+                        <div class="slot-card-4 bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] text-slate-400">
+                                <span>ภาพที่ 4 <span id="info-img4" class="hidden text-emerald-400">(พร้อม)</span></span>
+                                <button type="button" id="btn-remove-img4" class="hidden text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            <label id="upload-box-4" class="block cursor-pointer border border-dashed border-slate-700 hover:border-indigo-500 rounded-lg p-4 text-center text-xs text-slate-400">
+                                <i class="fa-solid fa-plus mb-1 block"></i> เลือกรูป
+                                <input type="file" id="upload-img4" accept="image/*" class="hidden">
+                            </label>
+                            <div id="preview-container-4" class="hidden rounded-lg overflow-hidden border border-slate-800 aspect-video">
+                                <img id="preview-thumb-4" class="w-full h-full object-cover" alt="ภาพที่ 4">
+                            </div>
+                        </div>
+
+                        <div class="slot-card-5 sm:col-span-2 bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] text-slate-400">
+                                <span>ภาพที่ 5 <span id="info-img5" class="hidden text-emerald-400">(พร้อม)</span></span>
+                                <button type="button" id="btn-remove-img5" class="hidden text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            <label id="upload-box-5" class="block cursor-pointer border border-dashed border-slate-700 hover:border-indigo-500 rounded-lg p-4 text-center text-xs text-slate-400">
+                                <i class="fa-solid fa-plus mb-1 block"></i> เลือกรูป
+                                <input type="file" id="upload-img5" accept="image/*" class="hidden">
+                            </label>
+                            <div id="preview-container-5" class="hidden rounded-lg overflow-hidden border border-slate-800 aspect-video">
+                                <img id="preview-thumb-5" class="w-full h-full object-cover" alt="ภาพที่ 5">
                             </div>
                         </div>
                     </div>
@@ -1174,12 +1174,11 @@
 
             const headerText = textInput ? textInput.value.trim() : "";
             if (!headerText) lastHeaderFontSize = currentHeaderSize;
-            // เลื่อนลงมาด้านล่างอีก 100px
-            const baseTextY = (canvas.height * 0.18) + 50 + 50 - 50 + 1;
+            // เลื่อนขึ้นด้านบน 87px (จาก +100 เป็น +13)
+            const baseTextY = (canvas.height * 0.18) + 50 + 50 - 50 + 13;
             const textY = baseTextY - 25;
             let headerBoxBottomY = baseTextY;
-            const HEADER_IMAGE_OVERLAP = 7;
-            const hasActiveImagesForHeader = getUsableSlots().length > 0;
+            const HEADER_DETAIL_OVERLAP = 7;
 
             if (headerText) {
                 ctx.save();
@@ -1194,11 +1193,9 @@
                 const boxY = textY - (HEADER_BOX_DEFAULT_H / 2);
                 headerBoxBottomY = boxY + boxH;
 
-                if (hasActiveImagesForHeader) {
-                    ctx.beginPath();
-                    ctx.rect(0, 0, canvas.width, boxY + boxH - HEADER_IMAGE_OVERLAP);
-                    ctx.clip();
-                }
+                ctx.beginPath();
+                ctx.rect(0, 0, canvas.width, boxY + boxH - HEADER_DETAIL_OVERLAP);
+                ctx.clip();
 
                 ctx.shadowColor = "rgba(0, 0, 0, 0.6)"; ctx.shadowBlur = 20; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 8;
                 ctx.fillStyle = "#7A111A";
@@ -1222,9 +1219,148 @@
             lastImageFrame = null;
             Object.values(slotMap).forEach(slot => { slot.frame = null; });
 
-            let currentOffsetDrawY = headerText ? (headerBoxBottomY - HEADER_IMAGE_OVERLAP) : ((headerBoxBottomY + 10) - 5);
+            let currentOffsetDrawY = headerText ? (headerBoxBottomY - HEADER_DETAIL_OVERLAP) : ((headerBoxBottomY + 10) - 5);
 
-            if (activeImages.length > 0 || isVisitMode()) {
+            // 1. วาดกล่องรายละเอียดก่อน
+            const rawLines = [];
+            const dateVal = document.getElementById('event-date')?.value || "";
+            const timeVal = document.getElementById('event-time')?.value || "";
+            if (dateVal || timeVal) rawLines.push({ text: `📆 วันที่ ${getThaiDateString(dateVal)}   🕒 เวลา ${timeVal} น.`, bold: true, row: 'top' });
+
+            const commanders = [];
+            document.querySelectorAll('.cmd-checkbox').forEach(cb => { if (cb.checked) commanders.push(getCommanderParts(cb)); });
+            if (commanders.length > 0) {
+                if (document.getElementById('show-commanders')?.checked) rawLines.push({ text: "🎖️ ภายใต้การอำนวยการของ", bold: true, col: 'left' });
+                commanders.forEach(cmd => {
+                    rawLines.push({ text: `▪ ${cmd.name}`, bold: false, col: 'left' });
+                    if (cmd.duty) rawLines.push({ text: cmd.duty, bold: false, col: 'left', indent: COMMANDER_DUTY_INDENT });
+                });
+            }
+
+            const selectedPatrol = patrolSelect?.value || "";
+            const selectedOperators = [...document.querySelectorAll('.operator-checkbox:checked')].map(cb => cb.value);
+            if (selectedPatrol) {
+                if (document.getElementById('show-assignment-report')?.checked) rawLines.push({ text: `👮🏻‍♂️ มอบหมายสั่งการให้: ${selectedPatrol}`, bold: true, col: 'left' });
+                let displayOps = [...selectedOperators];
+                if (displayOps.length > 3 && selectedPatrol !== PHARAT_PATROL_VALUE) displayOps = [displayOps[0], `พร้อมกำลังเจ้าหน้าที่ตำรวจ รวม ${displayOps.length} นาย`];
+                displayOps.forEach(op => rawLines.push({ text: `▪ ${op}`, bold: false, col: 'left' }));
+            }
+
+            const combinedReportText = reportTextArea?.value.trim() || "";
+            const showReportHeading = document.getElementById('show-report-heading')?.checked ?? true;
+            if (combinedReportText) {
+                combinedReportText.split('\n').map(l => l.trim()).forEach((para, idx) => {
+                    if (!para) return;
+                    if (showReportHeading && idx === 0) rawLines.push({ text: `🚨 ผลการปฏิบัติ: ${para}`, bold: false, head: "🚨 ผลการปฏิบัติ:" });
+                    else rawLines.push({ text: para, bold: false });
+                });
+            }
+
+            const locationMode = document.getElementById('location-mode-select')?.value || 'normal';
+            let detailTextLoc = "";
+            if (locationMode === 'outside') {
+                const outP = document.getElementById('out-place')?.value.trim() || "";
+                const outS = document.getElementById('out-subdistrict')?.value.trim() || "";
+                const outD = document.getElementById('out-district')?.value.trim() || "";
+                const outProv = document.getElementById('out-province')?.value.trim() || "";
+                detailTextLoc = `${outP ? outP + ' ' : ''}ต.${outS || '-'} อ.${outD || '-'} จ.${outProv || '-'}`;
+            } else {
+                const wpVal = document.getElementById('workplace-input')?.value.trim() || "";
+                const sdVal = document.getElementById('subdistrict-select')?.value || "ตลาดกระทุ่มแบน";
+                detailTextLoc = wpVal ? `${wpVal} ต.${sdVal} อ.${getDistrictName()} จ.${getProvinceName()}` : `พื้นที่ ต.${sdVal} อ.${getDistrictName()} จ.${getProvinceName()}`;
+            }
+            rawLines.push({ text: `🗺️ ${detailTextLoc}`, bold: false, row: 'bottom' });
+
+            const textOuterBoxW = 1160, textOuterBoxX = (canvas.width - textOuterBoxW) / 2;
+            const badgeText = "📝 รายละเอียด";
+            const badgeFontSize = baseFontSize;
+            ctx.save(); ctx.font = `bold ${badgeFontSize}px 'Noto Sans Thai', 'Sarabun', sans-serif`;
+            const badgeW = ctx.measureText(badgeText).width + 50, badgeH = badgeFontSize + 24; ctx.restore();
+            const badgeX = textOuterBoxX, badgeY = currentOffsetDrawY + 10;
+            const DETAIL_TEXTBOX_OVERLAP = 5;
+            const textOuterBoxY = badgeY + badgeH - DETAIL_TEXTBOX_OVERLAP;
+
+            const hasImageBlock = (activeImages.length > 0 || isVisitMode());
+            let imageBlockOuterH = 0;
+            if (hasImageBlock) {
+                const outerBoxW = 1160, IMAGE_AREA_H = 495, innerW = outerBoxW - 50;
+                if (activeImages.length <= 1) imageBlockOuterH = Math.round(innerW * 9 / 16) + 50;
+                else if (activeImages.length <= 4) imageBlockOuterH = IMAGE_AREA_H + 50;
+                else imageBlockOuterH = Math.round(innerW * 9 / 16) + 50;
+            }
+
+            const bottomMargin = 140;
+            const reservedForImages = hasImageBlock ? (imageBlockOuterH + 20) : 0;
+            const maxTextBoxBottom = canvas.height - bottomMargin - reservedForImages;
+
+            const buildProcessedLines = (fs) => {
+                const out = [];
+                rawLines.forEach(item => {
+                    const wrapped = wrapText(item.text, textOuterBoxW - 70 - (item.indent || 0), `${item.bold || item.head ? 'bold ' : ''}${fs}px 'Noto Sans Thai', 'Sarabun', sans-serif`);
+                    wrapped.forEach((w, wi) => out.push({ text: w, bold: item.bold, indent: item.indent || 0, head: wi === 0 ? item.head : null }));
+                });
+                return out;
+            };
+
+            const contentTargetSize = (isVisitMode() && !contentSizeUserSet) ? CONTENT_SIZE_MAX : currentContentSize;
+            let fittedFontSize = contentTargetSize;
+            const fitsAt = (fs) => (textOuterBoxY + buildProcessedLines(fs).length * Math.round(fs * 1.43) + 50) <= maxTextBoxBottom;
+            while (fittedFontSize > 14 && !fitsAt(fittedFontSize)) fittedFontSize -= 4;
+            if (fittedFontSize < 14) fittedFontSize = 14;
+            while (fittedFontSize < contentTargetSize && fitsAt(fittedFontSize + 1)) fittedFontSize += 1;
+
+            const processedLines = buildProcessedLines(fittedFontSize);
+            const textOuterBoxH = processedLines.length * Math.round(fittedFontSize * 1.43) + 50;
+            lineGap = Math.round(fittedFontSize * 1.43);
+            uniformFontSize = fittedFontSize + "px";
+            lastContentFontSize = fittedFontSize;
+
+            if (isVisitMode() && !headerSizeUserSet && headerText) {
+                const wantHeaderSize = fittedFontSize + VISIT_HEADER_EXTRA;
+                if (visitAutoHeaderSize !== wantHeaderSize && visitAutoPass < 6) {
+                    visitAutoHeaderSize = wantHeaderSize; visitAutoPass++;
+                    try { renderCanvas(); } finally { visitAutoPass--; }
+                    return;
+                }
+            }
+
+            document.getElementById('header-font-size-display').textContent = lastHeaderFontSize + 'px';
+            document.getElementById('font-size-display').textContent = fittedFontSize + 'px';
+
+            const overflow = (textOuterBoxY + textOuterBoxH + reservedForImages) > (canvas.height - bottomMargin);
+            document.getElementById('status-toast').classList.toggle('hidden', !overflow);
+            if (overflow) document.getElementById('status-message').textContent = 'เนื้อหาและรูปภาพยาวเกินพื้นที่ A4 กรุณาย่อข้อความหรือลดขนาดตัวอักษรก่อนดาวน์โหลด';
+            canvas.dataset.overflow = overflow ? 'true' : 'false';
+
+            ctx.save();
+            ctx.beginPath(); ctx.rect(0, 0, canvas.width, badgeY + badgeH - DETAIL_TEXTBOX_OVERLAP); ctx.clip();
+            drawRoundedRectPath(ctx, badgeX, badgeY, badgeW, badgeH, 10);
+            ctx.fillStyle = "#1e293b"; ctx.fill();
+            ctx.strokeStyle = getGoldGradient(badgeX, badgeY, badgeW, badgeH); ctx.lineWidth = 3; ctx.stroke();
+            ctx.restore();
+            ctx.fillStyle = "#FFD700"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.font = `bold ${badgeFontSize}px 'Noto Sans Thai', 'Sarabun', sans-serif`;
+            ctx.fillText(badgeText, badgeX + 22, badgeY + badgeH / 2);
+
+            ctx.save();
+            drawRoundedRectPath(ctx, textOuterBoxX, textOuterBoxY, textOuterBoxW, textOuterBoxH, 10);
+            ctx.fillStyle = "rgba(255, 251, 230, 0.90)"; ctx.fill();
+            ctx.strokeStyle = getGoldGradient(textOuterBoxX, textOuterBoxY, textOuterBoxW, textOuterBoxH); ctx.lineWidth = 3; ctx.stroke();
+            ctx.restore();
+
+            let drawY = textOuterBoxY + 25 + (lineGap / 2);
+            ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = "#000000";
+            processedLines.forEach(item => {
+                ctx.font = `${item.bold ? 'bold ' : ''}${uniformFontSize} 'Noto Sans Thai', 'Sarabun', sans-serif`;
+                ctx.fillText(item.text, textOuterBoxX + 35 + item.indent, drawY);
+                drawY += lineGap;
+            });
+            ctx.restore();
+
+            // 2. วาดกรอบรูปภาพประกอบต่อท้ายด้านล่าง
+            currentOffsetDrawY = textOuterBoxY + textOuterBoxH + 16;
+
+            if (hasImageBlock) {
                 const outerBoxW = 1160, IMAGE_AREA_H = 495;
                 const outerBoxX = (canvas.width - outerBoxW) / 2, outerBoxY = currentOffsetDrawY;
                 const innerW = outerBoxW - 50, innerX = outerBoxX + 25, innerY = outerBoxY + 25;
@@ -1299,131 +1435,7 @@
                     drawSlotImage(activeSlots[3], innerX + bottomW + gap, by, bottomW, bottomRowH);
                     drawSlotImage(activeSlots[4], innerX + (bottomW + gap) * 2, by, bottomW, bottomRowH);
                 }
-                currentOffsetDrawY = outerBoxY + outerBoxH + 10;
             }
-
-            const rawLines = [];
-            const dateVal = document.getElementById('event-date')?.value || "";
-            const timeVal = document.getElementById('event-time')?.value || "";
-            if (dateVal || timeVal) rawLines.push({ text: `📆 วันที่ ${getThaiDateString(dateVal)}   🕒 เวลา ${timeVal} น.`, bold: true, row: 'top' });
-
-            const commanders = [];
-            document.querySelectorAll('.cmd-checkbox').forEach(cb => { if (cb.checked) commanders.push(getCommanderParts(cb)); });
-            if (commanders.length > 0) {
-                if (document.getElementById('show-commanders')?.checked) rawLines.push({ text: "🎖️ ภายใต้การอำนวยการของ", bold: true, col: 'left' });
-                commanders.forEach(cmd => {
-                    rawLines.push({ text: `▪ ${cmd.name}`, bold: false, col: 'left' });
-                    if (cmd.duty) rawLines.push({ text: cmd.duty, bold: false, col: 'left', indent: COMMANDER_DUTY_INDENT });
-                });
-            }
-
-            const selectedPatrol = patrolSelect?.value || "";
-            const selectedOperators = [...document.querySelectorAll('.operator-checkbox:checked')].map(cb => cb.value);
-            if (selectedPatrol) {
-                if (document.getElementById('show-assignment-report')?.checked) rawLines.push({ text: `👮🏻‍♂️ มอบหมายสั่งการให้: ${selectedPatrol}`, bold: true, col: 'left' });
-                let displayOps = [...selectedOperators];
-                if (displayOps.length > 3 && selectedPatrol !== PHARAT_PATROL_VALUE) displayOps = [displayOps[0], `พร้อมกำลังเจ้าหน้าที่ตำรวจ รวม ${displayOps.length} นาย`];
-                displayOps.forEach(op => rawLines.push({ text: `▪ ${op}`, bold: false, col: 'left' }));
-            }
-
-            const combinedReportText = reportTextArea?.value.trim() || "";
-            const showReportHeading = document.getElementById('show-report-heading')?.checked ?? true;
-            if (combinedReportText) {
-                combinedReportText.split('\n').map(l => l.trim()).forEach((para, idx) => {
-                    if (!para) return;
-                    if (showReportHeading && idx === 0) rawLines.push({ text: `🚨 ผลการปฏิบัติ: ${para}`, bold: false, head: "🚨 ผลการปฏิบัติ:" });
-                    else rawLines.push({ text: para, bold: false });
-                });
-            }
-
-            const locationMode = document.getElementById('location-mode-select')?.value || 'normal';
-            let detailTextLoc = "";
-            if (locationMode === 'outside') {
-                const outP = document.getElementById('out-place')?.value.trim() || "";
-                const outS = document.getElementById('out-subdistrict')?.value.trim() || "";
-                const outD = document.getElementById('out-district')?.value.trim() || "";
-                const outProv = document.getElementById('out-province')?.value.trim() || "";
-                detailTextLoc = `${outP ? outP + ' ' : ''}ต.${outS || '-'} อ.${outD || '-'} จ.${outProv || '-'}`;
-            } else {
-                const wpVal = document.getElementById('workplace-input')?.value.trim() || "";
-                const sdVal = document.getElementById('subdistrict-select')?.value || "ตลาดกระทุ่มแบน";
-                detailTextLoc = wpVal ? `${wpVal} ต.${sdVal} อ.${getDistrictName()} จ.${getProvinceName()}` : `พื้นที่ ต.${sdVal} อ.${getDistrictName()} จ.${getProvinceName()}`;
-            }
-            rawLines.push({ text: `🗺️ ${detailTextLoc}`, bold: false, row: 'bottom' });
-
-            const textOuterBoxW = 1160, textOuterBoxX = (canvas.width - textOuterBoxW) / 2;
-            const badgeText = "📝 รายละเอียด";
-            const badgeFontSize = baseFontSize;
-            ctx.save(); ctx.font = `bold ${badgeFontSize}px 'Noto Sans Thai', 'Sarabun', sans-serif`;
-            const badgeW = ctx.measureText(badgeText).width + 50, badgeH = badgeFontSize + 24; ctx.restore();
-            const badgeX = textOuterBoxX, badgeY = currentOffsetDrawY + 10;
-            const DETAIL_TEXTBOX_OVERLAP = 5;
-            const textOuterBoxY = badgeY + badgeH - DETAIL_TEXTBOX_OVERLAP;
-
-            const maxTextBoxBottom = canvas.height - 140;
-            const buildProcessedLines = (fs) => {
-                const out = [];
-                rawLines.forEach(item => {
-                    const wrapped = wrapText(item.text, textOuterBoxW - 70 - (item.indent || 0), `${item.bold || item.head ? 'bold ' : ''}${fs}px 'Noto Sans Thai', 'Sarabun', sans-serif`);
-                    wrapped.forEach((w, wi) => out.push({ text: w, bold: item.bold, indent: item.indent || 0, head: wi === 0 ? item.head : null }));
-                });
-                return out;
-            };
-
-            const contentTargetSize = (isVisitMode() && !contentSizeUserSet) ? CONTENT_SIZE_MAX : currentContentSize;
-            let fittedFontSize = contentTargetSize;
-            const fitsAt = (fs) => (textOuterBoxY + buildProcessedLines(fs).length * Math.round(fs * 1.43) + 50) <= maxTextBoxBottom;
-            while (fittedFontSize > 14 && !fitsAt(fittedFontSize)) fittedFontSize -= 4;
-            if (fittedFontSize < 14) fittedFontSize = 14;
-            while (fittedFontSize < contentTargetSize && fitsAt(fittedFontSize + 1)) fittedFontSize += 1;
-
-            const processedLines = buildProcessedLines(fittedFontSize);
-            const textOuterBoxH = processedLines.length * Math.round(fittedFontSize * 1.43) + 50;
-            lineGap = Math.round(fittedFontSize * 1.43);
-            uniformFontSize = fittedFontSize + "px";
-            lastContentFontSize = fittedFontSize;
-
-            if (isVisitMode() && !headerSizeUserSet && headerText) {
-                const wantHeaderSize = fittedFontSize + VISIT_HEADER_EXTRA;
-                if (visitAutoHeaderSize !== wantHeaderSize && visitAutoPass < 6) {
-                    visitAutoHeaderSize = wantHeaderSize; visitAutoPass++;
-                    try { renderCanvas(); } finally { visitAutoPass--; }
-                    return;
-                }
-            }
-
-            document.getElementById('header-font-size-display').textContent = lastHeaderFontSize + 'px';
-            document.getElementById('font-size-display').textContent = fittedFontSize + 'px';
-
-            const overflow = (textOuterBoxY + textOuterBoxH) > maxTextBoxBottom;
-            document.getElementById('status-toast').classList.toggle('hidden', !overflow);
-            if (overflow) document.getElementById('status-message').textContent = 'ข้อความยาวเกินพื้นที่ A4 กรุณาย่อเนื้อหาหรือลดขนาดตัวอักษรก่อนดาวน์โหลด';
-            canvas.dataset.overflow = overflow ? 'true' : 'false';
-
-            ctx.save();
-            ctx.beginPath(); ctx.rect(0, 0, canvas.width, badgeY + badgeH - DETAIL_TEXTBOX_OVERLAP); ctx.clip();
-            drawRoundedRectPath(ctx, badgeX, badgeY, badgeW, badgeH, 10);
-            ctx.fillStyle = "#1e293b"; ctx.fill();
-            ctx.strokeStyle = getGoldGradient(badgeX, badgeY, badgeW, badgeH); ctx.lineWidth = 3; ctx.stroke();
-            ctx.restore();
-            ctx.fillStyle = "#FFD700"; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-            ctx.font = `bold ${badgeFontSize}px 'Noto Sans Thai', 'Sarabun', sans-serif`;
-            ctx.fillText(badgeText, badgeX + 22, badgeY + badgeH / 2);
-
-            ctx.save();
-            drawRoundedRectPath(ctx, textOuterBoxX, textOuterBoxY, textOuterBoxW, textOuterBoxH, 10);
-            ctx.fillStyle = "rgba(255, 251, 230, 0.90)"; ctx.fill();
-            ctx.strokeStyle = getGoldGradient(textOuterBoxX, textOuterBoxY, textOuterBoxW, textOuterBoxH); ctx.lineWidth = 3; ctx.stroke();
-            ctx.restore();
-
-            let drawY = textOuterBoxY + 25 + (lineGap / 2);
-            ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = "#000000";
-            processedLines.forEach(item => {
-                ctx.font = `${item.bold ? 'bold ' : ''}${uniformFontSize} 'Noto Sans Thai', 'Sarabun', sans-serif`;
-                ctx.fillText(item.text, textOuterBoxX + 35 + item.indent, drawY);
-                drawY += lineGap;
-            });
-            ctx.restore();
         };
 
         let previewObjectUrl = null, previewToken = 0, drawRafId = null;
