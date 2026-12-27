@@ -47,9 +47,26 @@
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: #475569;
         }
+        .mobile-action-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 40;
+            background: rgba(2, 6, 23, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid rgb(30, 41, 59);
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.55);
+        }
+        .mobile-action-bar-inner {
+            max-width: 56rem;
+            margin: 0 auto;
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-900 text-slate-100">
+<body class="min-h-screen flex flex-col bg-slate-900 text-slate-100 pb-36 sm:pb-32">
 
     <header class="bg-slate-950 border-b border-slate-800 sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -70,7 +87,7 @@
         </div>
     </header>
 
-    <div id="status-toast" class="hidden fixed bottom-4 right-4 z-50 max-w-sm bg-rose-950 border border-rose-700 text-rose-100 px-4 py-3 rounded-xl shadow-2xl flex items-start gap-3 text-xs">
+    <div id="status-toast" class="hidden fixed bottom-32 right-4 z-50 max-w-sm bg-rose-950 border border-rose-700 text-rose-100 px-4 py-3 rounded-xl shadow-2xl flex items-start gap-3 text-xs">
         <i class="fa-solid fa-triangle-exclamation text-rose-400 mt-0.5 text-sm"></i>
         <span id="status-message"></span>
     </div>
@@ -364,15 +381,6 @@
                 </div>
 
             </div>
-
-            <div class="mobile-action-bar pt-5 sm:pt-6 border-t border-slate-800 space-y-3">
-                <div class="grid grid-cols-3 gap-2 sm:gap-3">
-                    <button type="button" id="btn-download-jpg" class="w-full py-3.5 px-1 sm:px-4 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-lg flex items-center justify-center gap-1 sm:gap-2"><span class="btn-icon btn-icon-download"><i class="fa-solid fa-cloud-arrow-down"></i></span><span>ดาวน์โหลด JPG</span></button>
-                    <button type="button" id="btn-copy-line" class="w-full py-3.5 px-1 sm:px-4 bg-[#0d6efd] hover:bg-[#0b5ed7] text-white text-xs font-bold rounded-xl shadow-lg flex items-center justify-center gap-1 sm:gap-2"><span class="btn-icon btn-icon-copy"><i class="fa-solid fa-copy"></i></span><span>คัดลอกข้อความ</span></button>
-                    <button type="button" id="btn-share-line" class="w-full py-3.5 px-1 sm:px-4 bg-[#00B900] hover:bg-[#00a000] text-white text-xs font-bold rounded-xl shadow-lg flex items-center justify-center gap-1 sm:gap-2" onclick="openLine()"><span class="btn-icon btn-icon-line"><i class="fa-brands fa-line"></i></span><span>แชร์เข้า LINE</span></button>
-                </div>
-                <button type="button" id="btn-reset-all" class="w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-lg flex items-center justify-center gap-2"><i class="fa-solid fa-rotate-left"></i><span>RESET ล้างค่าแบบฟอร์มทั้งหมด</span></button>
-            </div>
         </div>
 
         <!-- Preview Section (ย้ายมาแสดงตอนท้าย) -->
@@ -405,6 +413,18 @@
         </div>
 
     </main>
+
+    <!-- แถบปุ่มตรึงอยู่ด้านล่างตลอดเวลา -->
+    <div class="mobile-action-bar">
+        <div class="mobile-action-bar-inner space-y-2">
+            <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                <button type="button" id="btn-download-jpg" class="w-full py-3 px-1 sm:px-4 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-lg flex items-center justify-center gap-1 sm:gap-2"><span class="btn-icon btn-icon-download"><i class="fa-solid fa-cloud-arrow-down"></i></span><span>ดาวน์โหลด JPG</span></button>
+                <button type="button" id="btn-copy-line" class="w-full py-3 px-1 sm:px-4 bg-[#0d6efd] hover:bg-[#0b5ed7] text-white text-xs font-bold rounded-xl shadow-lg flex items-center justify-center gap-1 sm:gap-2"><span class="btn-icon btn-icon-copy"><i class="fa-solid fa-copy"></i></span><span>คัดลอกข้อความ</span></button>
+                <button type="button" id="btn-share-line" class="w-full py-3 px-1 sm:px-4 bg-[#00B900] hover:bg-[#00a000] text-white text-xs font-bold rounded-xl shadow-lg flex items-center justify-center gap-1 sm:gap-2" onclick="openLine()"><span class="btn-icon btn-icon-line"><i class="fa-brands fa-line"></i></span><span>แชร์เข้า LINE</span></button>
+            </div>
+            <button type="button" id="btn-reset-all" class="w-full py-2 px-4 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-lg flex items-center justify-center gap-2"><i class="fa-solid fa-rotate-left"></i><span>RESET ล้างค่าแบบฟอร์มทั้งหมด</span></button>
+        </div>
+    </div>
 
     <canvas id="hidden-canvas" width="1240" height="1754"></canvas>
 
