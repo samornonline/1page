@@ -98,24 +98,8 @@
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-6">
             <div class="space-y-6">
 
-                <!-- Background Image -->
-                <section class="space-y-3">
-                    <h2 class="text-sm font-semibold text-slate-200 tracking-wide flex items-center">
-                        <i class="fa-solid fa-image text-indigo-300 mr-2" aria-hidden="true"></i> ภาพพื้นหลัง
-                    </h2>
-                    <div class="flex items-center gap-2">
-                        <label class="flex-grow cursor-pointer bg-slate-950 hover:bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-upload" aria-hidden="true"></i> เลือกภาพพื้นหลังใหม่
-                            <input type="file" id="upload-bg" accept="image/*" class="hidden">
-                        </label>
-                        <button type="button" id="btn-reset-bg" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs px-3 py-2 rounded-lg whitespace-nowrap">
-                            คืนค่าเดิม
-                        </button>
-                    </div>
-                </section>
-
                 <!-- Event Images (Slots 1-5) -->
-                <section class="space-y-3 pt-4 border-t border-slate-800">
+                <section class="space-y-3">
                     <h2 class="text-sm font-semibold text-slate-200 tracking-wide flex items-center">
                         <i class="fa-solid fa-images text-indigo-300 mr-2" aria-hidden="true"></i> รูปภาพประกอบ (สูงสุด 5 รูป)
                     </h2>
@@ -220,7 +204,8 @@
                         </div>
                     </div>
 
-                    <div>
+                    <!-- หน่วยงาน / ผู้รับรายงาน: ซ่อนการแสดงผลบนหน้าเว็บ (ค่ายังใช้บนรูปภาพและข้อความคัดลอกตามเดิม) -->
+                    <div id="station-wrap" class="hidden">
                         <label for="station-text" class="block text-xs text-slate-200 font-medium mb-1">หน่วยงาน / ผู้รับรายงาน</label>
                         <input type="text" id="station-text" class="w-full bg-slate-950 border border-slate-700 text-slate-100 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 p-2.5 font-bold" />
                     </div>
@@ -605,9 +590,20 @@
         let appSettings = defaultSettings;
 
         const DEFAULT_BG_URL = 'https://raw.githubusercontent.com/samornonline/1page/main/images/1page_bg.png';
-        const BG_STORAGE_KEY = 'r_wuso_bg_image_v1';
         let bgImage = null;
-        let bgObjectUrl = null;
+
+        const EMOJI_ALARM_URL = 'https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/1f6a8.png';
+        const emojiImageCache = {};
+        const getEmojiImage = (url) => {
+            if (!emojiImageCache[url]) {
+                const im = new Image();
+                im.crossOrigin = 'anonymous';
+                im.onload = () => drawCanvas();
+                im.src = url;
+                emojiImageCache[url] = im;
+            }
+            return emojiImageCache[url];
+        };
 
         const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
@@ -679,6 +675,7 @@
         const HEADER_BOX_DEFAULT_H = 34 + (34 * 0.55 * 2);
         const CONTENT_SIZE_MIN = 20;
         const CONTENT_SIZE_MAX = 50;
+        const CONTENT_AUTO_MAX = 36;
         const VISIT_HEADER_VALUE = "ตรวจเยี่ยมประชาชน Stop Walk & Talk";
         const VISIT_HEADER_EXTRA = 2;
 
@@ -686,6 +683,8 @@
         let currentContentSize = 30;
         let contentSizeUserSet = false;
         let headerSizeUserSet = false;
+        let headerFitLimited = false;
+        let contentFitLimited = false;
         let visitAutoHeaderSize = null;
         let visitAutoPass = 0;
         let lastHeaderFontSize = HEADER_SIZE_MAX;
@@ -712,34 +711,23 @@
             if (box) box.style.aspectRatio = `${w} / ${h}`;
         };
 
-        const loadBackgroundImage = (src, isObjectUrl = false) => {
+        const loadBackgroundImage = (src) => {
             const img = new Image();
             img.crossOrigin = 'anonymous';
             img.onload = () => {
-                if (bgObjectUrl && bgObjectUrl !== src) URL.revokeObjectURL(bgObjectUrl);
-                bgObjectUrl = isObjectUrl ? src : null;
                 bgImage = img;
                 applyCanvasSizeFromBg();
                 drawCanvas();
             };
             img.onerror = () => {
-                if (src !== DEFAULT_BG_URL) {
-                    loadBackgroundImage(DEFAULT_BG_URL, false);
-                } else {
-                    bgImage = null;
-                    drawCanvas();
-                }
+                bgImage = null;
+                drawCanvas();
             };
             img.src = src;
         };
 
         const initBackgroundImage = () => {
-            try {
-                const saved = localStorage.getItem(BG_STORAGE_KEY);
-                loadBackgroundImage(saved || DEFAULT_BG_URL, false);
-            } catch (_) {
-                loadBackgroundImage(DEFAULT_BG_URL, false);
-            }
+            loadBackgroundImage(DEFAULT_BG_URL);
         };
 
         const drawBackground = () => {
@@ -1151,7 +1139,9 @@
         };
 
         const computeHeaderFontSize = (text) => {
-            let fs = (isVisitLayout() && !headerSizeUserSet && visitAutoHeaderSize) ? Math.min(visitAutoHeaderSize, HEADER_SIZE_MAX) : currentHeaderSize;
+            const requested = (isVisitLayout() && !headerSizeUserSet && visitAutoHeaderSize) ? Math.min(visitAutoHeaderSize, HEADER_SIZE_MAX) : currentHeaderSize;
+            let fs = requested;
+            headerFitLimited = false;
             if (!text) return fs;
             ctx.save();
             while (fs > HEADER_FIT_MIN_FONT) {
@@ -1160,6 +1150,7 @@
                 fs -= 1;
             }
             ctx.restore();
+            headerFitLimited = fs < requested;
             return fs;
         };
 
@@ -1349,9 +1340,24 @@
             const combinedReportText = reportTextArea?.value.trim() || "";
             const showReportHeading = document.getElementById('show-report-heading')?.checked ?? true;
             if (combinedReportText) {
+                const isDailyReport = !!(textInput && textInput.value === "รายงานผลการปฏิบัติประจำวัน");
+                const dailyPrefixes = DAILY_ACTIVITY_TYPES.map(t => `- ${t.label} `);
+                const dailyItems = isDailyReport ? getDailyNumberItems() : [];
+                let dailyTableAdded = false;
                 combinedReportText.split('\n').map(l => l.trim()).forEach((para, idx) => {
                     if (!para) return;
-                    if (showReportHeading && idx === 0) rawLines.push({ text: `🚨 ผลการปฏิบัติ: ${para}`, bold: false, head: "🚨 ผลการปฏิบัติ:" });
+                    // ผลการปฏิบัติ (ระบุเป็นตัวเลข) แสดงเป็นตาราง 3 แถว x 3 คอลัมน์ ไม่มีเส้นขอบ
+                    if (isDailyReport && dailyPrefixes.some(p => para.startsWith(p))) {
+                        if (!dailyTableAdded) {
+                            dailyTableAdded = true;
+                            for (let r = 0; r < dailyItems.length; r += 3) {
+                                rawLines.push({ cells: dailyItems.slice(r, r + 3).map(it => `▪ ${it.label} ${it.value} ${it.unit}`) });
+                            }
+                        }
+                        return;
+                    }
+                    // ไอคอนอีโมจิ (รูปภาพ) แสดงนำหน้าเสมอ ไม่ว่าจะเลือกหรือไม่เลือก "แสดง"
+                    if (idx === 0) rawLines.push({ text: showReportHeading ? `ผลการปฏิบัติ: ${para}` : para, bold: false, icon: EMOJI_ALARM_URL });
                     else rawLines.push({ text: para, bold: false });
                 });
             }
@@ -1383,25 +1389,38 @@
             const maxTextBoxBottom = canvas.height - 140;
             const buildProcessedLines = (fs) => {
                 const out = [];
+                const fontFamily = `'Noto Sans Thai', 'Sarabun', sans-serif`;
+                const gap = Math.round(fs * 1.43);
                 rawLines.forEach(item => {
-                    const wrapped = wrapText(item.text, textOuterBoxW - 70 - (item.indent || 0), `${item.bold || item.head ? 'bold ' : ''}${fs}px 'Noto Sans Thai', 'Sarabun', sans-serif`);
-                    wrapped.forEach((w, wi) => out.push({ text: w, bold: item.bold, indent: item.indent || 0, head: wi === 0 ? item.head : null }));
+                    if (item.cells) {
+                        const colW = (textOuterBoxW - 70) / 3;
+                        const cellLines = item.cells.map(txt => wrapText(txt, colW - 12, `${fs}px ${fontFamily}`));
+                        const rows = Math.max(1, ...cellLines.map(c => c.length));
+                        out.push({ kind: 'row', cells: cellLines, colW, lg: gap, h: rows * gap });
+                        return;
+                    }
+                    const indent = item.indent || 0;
+                    const iconW = item.icon ? (Math.round(fs * 1.05) + 10) : 0;
+                    const wrapped = wrapText(item.text, textOuterBoxW - 70 - indent - iconW, `${item.bold ? 'bold ' : ''}${fs}px ${fontFamily}`);
+                    wrapped.forEach((w, wi) => out.push({ kind: 'text', text: w, bold: item.bold, indent, iconW, icon: wi === 0 ? item.icon : null, lg: gap, h: gap }));
                 });
                 return out;
             };
+            const totalLinesHeight = (list) => list.reduce((sum, it) => sum + it.h, 0);
 
-            const contentTargetSize = (isVisitMode() && !contentSizeUserSet) ? CONTENT_SIZE_MAX : currentContentSize;
+            const contentTargetSize = contentSizeUserSet ? currentContentSize : CONTENT_AUTO_MAX;
             let fittedFontSize = contentTargetSize;
-            const fitsAt = (fs) => (textOuterBoxY + buildProcessedLines(fs).length * Math.round(fs * 1.43) + 50) <= maxTextBoxBottom;
+            const fitsAt = (fs) => (textOuterBoxY + totalLinesHeight(buildProcessedLines(fs)) + 50) <= maxTextBoxBottom;
             while (fittedFontSize > 14 && !fitsAt(fittedFontSize)) fittedFontSize -= 4;
             if (fittedFontSize < 14) fittedFontSize = 14;
             while (fittedFontSize < contentTargetSize && fitsAt(fittedFontSize + 1)) fittedFontSize += 1;
 
             const processedLines = buildProcessedLines(fittedFontSize);
-            const textOuterBoxH = processedLines.length * Math.round(fittedFontSize * 1.43) + 50;
+            const textOuterBoxH = totalLinesHeight(processedLines) + 50;
             lineGap = Math.round(fittedFontSize * 1.43);
             uniformFontSize = fittedFontSize + "px";
             lastContentFontSize = fittedFontSize;
+            contentFitLimited = fittedFontSize < contentTargetSize;
 
             if (isVisitMode() && !headerSizeUserSet && headerText) {
                 const wantHeaderSize = fittedFontSize + VISIT_HEADER_EXTRA;
@@ -1436,12 +1455,35 @@
             ctx.strokeStyle = getGoldGradient(textOuterBoxX, textOuterBoxY, textOuterBoxW, textOuterBoxH); ctx.lineWidth = 3; ctx.stroke();
             ctx.restore();
 
-            let drawY = textOuterBoxY + 25 + (lineGap / 2);
+            let top = textOuterBoxY + 25;
             ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = "#0f172a";
             processedLines.forEach(item => {
+                if (item.kind === 'row') {
+                    ctx.font = `${uniformFontSize} 'Noto Sans Thai', 'Sarabun', sans-serif`;
+                    item.cells.forEach((lines, c) => {
+                        const cx = textOuterBoxX + 35 + c * item.colW;
+                        lines.forEach((ln, k) => {
+                            ctx.fillText(ln, cx, top + item.lg / 2 + k * item.lg);
+                        });
+                    });
+                    top += item.h;
+                    return;
+                }
+                const baseX = textOuterBoxX + 35 + item.indent;
+                const cy = top + item.lg / 2;
+                if (item.icon) {
+                    const sz = item.iconW - 10;
+                    const em = getEmojiImage(item.icon);
+                    ctx.font = `${uniformFontSize} 'Noto Sans Thai', 'Sarabun', sans-serif`;
+                    if (em && em.complete && em.naturalWidth) {
+                        ctx.drawImage(em, baseX, cy - sz / 2, sz, sz);
+                    } else {
+                        ctx.fillText('🚨', baseX, cy);
+                    }
+                }
                 ctx.font = `${item.bold ? 'bold ' : ''}${uniformFontSize} 'Noto Sans Thai', 'Sarabun', sans-serif`;
-                ctx.fillText(item.text, textOuterBoxX + 35 + item.indent, drawY);
-                drawY += lineGap;
+                ctx.fillText(item.text, baseX + item.iconW, cy);
+                top += item.h;
             });
             ctx.restore();
         };
@@ -1516,26 +1558,6 @@
 
         const addSafeListener = (id, event, cb) => { const el = document.getElementById(id); if (el) el.addEventListener(event, cb); };
 
-        addSafeListener('upload-bg', 'change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                if (typeof reader.result === 'string') {
-                    try { localStorage.setItem(BG_STORAGE_KEY, reader.result); } catch (_) {}
-                    loadBackgroundImage(reader.result, false);
-                }
-            };
-            reader.readAsDataURL(file);
-        });
-
-        addSafeListener('btn-reset-bg', 'click', () => {
-            try { localStorage.removeItem(BG_STORAGE_KEY); } catch (_) {}
-            const upBg = document.getElementById('upload-bg');
-            if (upBg) upBg.value = '';
-            loadBackgroundImage(DEFAULT_BG_URL, false);
-        });
-
         [1, 2, 3, 4, 5].forEach(i => {
             addSafeListener(`upload-img${i}`, 'change', (e) => { if (e.target.files[0]) handleImageUpload(e.target.files[0], i); });
             addSafeListener(`btn-remove-img${i}`, 'click', () => resetSlot(i));
@@ -1568,10 +1590,52 @@
             drawCanvas();
         });
 
-        addSafeListener('btn-header-increase', 'click', () => { headerSizeUserSet = true; currentHeaderSize = Math.min(HEADER_SIZE_MAX, lastHeaderFontSize + 2); drawCanvas(); });
-        addSafeListener('btn-header-decrease', 'click', () => { headerSizeUserSet = true; currentHeaderSize = Math.max(HEADER_SIZE_MIN, lastHeaderFontSize - 2); drawCanvas(); });
-        addSafeListener('btn-content-increase', 'click', () => { contentSizeUserSet = true; currentContentSize = Math.min(CONTENT_SIZE_MAX, lastContentFontSize + 2); drawCanvas(); });
-        addSafeListener('btn-content-decrease', 'click', () => { contentSizeUserSet = true; currentContentSize = Math.max(CONTENT_SIZE_MIN, lastContentFontSize - 2); drawCanvas(); });
+        // แจ้งเตือนเมื่อปรับขนาดตัวอักษรจนถึงขอบเขตพื้นที่ที่กำหนด
+        const showSizeNotice = (msg) => {
+            if (typeof Swal === 'undefined') return;
+            Swal.fire({ toast: true, position: 'top', icon: 'info', title: msg, timer: 1800, showConfirmButton: false });
+        };
+
+        // ปรับขนาดหัวข้อ: ไม่เกินขอบเขต HEADER_SIZE_MAX และความกว้างของกรอบหัวข้อ
+        const adjustHeaderSize = (delta) => {
+            const base = lastHeaderFontSize;
+            const target = Math.max(HEADER_SIZE_MIN, Math.min(HEADER_SIZE_MAX, base + delta));
+            if (target === base) {
+                showSizeNotice(delta > 0 ? 'ขนาดหัวข้อถึงค่าสูงสุดแล้ว' : 'ขนาดหัวข้อถึงค่าต่ำสุดแล้ว');
+                return;
+            }
+            headerSizeUserSet = true;
+            currentHeaderSize = target;
+            renderCanvas();
+            if (delta > 0 && headerFitLimited) {
+                currentHeaderSize = lastHeaderFontSize;
+                showSizeNotice('ขยายเพิ่มไม่ได้ หัวข้อเต็มพื้นที่แล้ว');
+            }
+            drawCanvas();
+        };
+
+        // ปรับขนาดเนื้อหา: ไม่เกินขอบเขตพื้นที่รายละเอียด (ตรวจด้วยการจัดวางจริงทุกครั้ง)
+        const adjustContentSize = (delta) => {
+            const base = lastContentFontSize;
+            const target = Math.max(CONTENT_SIZE_MIN, Math.min(CONTENT_SIZE_MAX, base + delta));
+            if (target === base) {
+                showSizeNotice(delta > 0 ? 'ขนาดเนื้อหาถึงค่าสูงสุดแล้ว' : 'ขนาดเนื้อหาถึงค่าต่ำสุดแล้ว');
+                return;
+            }
+            contentSizeUserSet = true;
+            currentContentSize = target;
+            renderCanvas();
+            if (delta > 0 && contentFitLimited) {
+                currentContentSize = lastContentFontSize;
+                showSizeNotice('ขยายเพิ่มไม่ได้ เนื้อหาเต็มพื้นที่แล้ว');
+            }
+            drawCanvas();
+        };
+
+        addSafeListener('btn-header-increase', 'click', () => adjustHeaderSize(2));
+        addSafeListener('btn-header-decrease', 'click', () => adjustHeaderSize(-2));
+        addSafeListener('btn-content-increase', 'click', () => adjustContentSize(2));
+        addSafeListener('btn-content-decrease', 'click', () => adjustContentSize(-2));
 
         window.addSuspect = () => {
             const div = document.createElement('div');
