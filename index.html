@@ -413,7 +413,7 @@
     <canvas id="hidden-canvas" width="1240" height="1754"></canvas>
 
     <footer class="bg-slate-950 text-slate-300 text-center py-4 border-t border-slate-800 text-xs">
-        &copy; 2569 TE@M Dev: <span class="text-amber-300 font-semibold">✨ Version : 2.54 (Cloudflare) 🎉</span>
+        &copy; 2569 TE@M Dev: <span class="text-amber-300 font-semibold">✨ Version : 2.55 (Cloudflare) 🎉</span>
     </footer>
 
     <script>
@@ -682,7 +682,9 @@
         const visitImagePos = { x: 50, y: 50 };
 
         // ---- ตารางผลการปฏิบัติประจำวัน (ในรูปภาพ) ----
-        const DAILY_TABLE_COLS_PER_ROW = 2; // 1 รายการ = 3 คอลัมน์ (รายการ / จำนวน / หน่วยนับ) → 2 รายการต่อแถว = 6 คอลัมน์
+        // 1 รายการ = 3 คอลัมน์ (รายการ / จำนวน / หน่วยนับ)
+        // 3 รายการต่อแถว = 9 คอลัมน์ต่อแถว, 9 รายการ = 3 แถว
+        const DAILY_TABLE_ITEMS_PER_ROW = 3;
 
         const isVisitMode = () => !!(textInput && textInput.value.trim() === VISIT_HEADER_VALUE);
         const getUsableSlots = () => [imgSlot1, imgSlot2, imgSlot3, imgSlot4, imgSlot5].filter(slot => slot.active && slot.element);
@@ -1185,21 +1187,22 @@
             drawCanvas();
         };
 
+        // วาดตารางผลการปฏิบัติ: ไม่มีเส้นขอบ, รายการ(fs-2) / จำนวน(fs-2, ตัวหนา) / หน่วยนับ(fs-4)
         const drawDailyTable = (item, top, boxX, boxW) => {
             const fs = item.fs;
             const tableX = boxX + 35;
             const tableW = boxW - 70;
-            const groupW = tableW / DAILY_TABLE_COLS_PER_ROW;
-            const labelW = Math.round(groupW * 0.69);
-            const countW = Math.round(groupW * 0.16);
+            const groupW = tableW / DAILY_TABLE_ITEMS_PER_ROW;
+            const labelW = Math.round(groupW * 0.66);
+            const countW = Math.round(groupW * 0.14);
             const unitW = groupW - labelW - countW;
             const fontFamily = `'Noto Sans Thai', 'Sarabun', sans-serif`;
             ctx.save();
             ctx.fillStyle = "#0f172a";
             ctx.textBaseline = 'middle';
             item.items.forEach((it, i) => {
-                const row = Math.floor(i / DAILY_TABLE_COLS_PER_ROW);
-                const col = i % DAILY_TABLE_COLS_PER_ROW;
+                const row = Math.floor(i / DAILY_TABLE_ITEMS_PER_ROW);
+                const col = i % DAILY_TABLE_ITEMS_PER_ROW;
                 const gx = tableX + col * groupW;
                 const cy = top + row * item.rowH + item.rowH / 2;
                 ctx.textAlign = 'left';
@@ -1207,7 +1210,7 @@
                 ctx.fillText(it.label, gx + 6, cy, labelW - 10);
                 ctx.textAlign = 'center';
                 ctx.font = `bold ${fs - 2}px ${fontFamily}`;
-                ctx.fillText(String(it.value), gx + labelW + countW / 2, cy);
+                ctx.fillText(String(it.value), gx + labelW + countW / 2, cy, countW - 4);
                 ctx.textAlign = 'left';
                 ctx.font = `${fs - 4}px ${fontFamily}`;
                 ctx.fillText(it.unit, gx + labelW + countW + 6, cy, unitW - 8);
@@ -1449,7 +1452,7 @@
                 const gap = gapOf(fs);
                 rawLines.forEach(item => {
                     if (item.kind === 'table') {
-                        const rows = Math.ceil(item.items.length / DAILY_TABLE_COLS_PER_ROW);
+                        const rows = Math.ceil(item.items.length / DAILY_TABLE_ITEMS_PER_ROW);
                         out.push({ kind: 'table', items: item.items, fs, rowH: gap, h: rows * gap + 10 });
                         return;
                     }
