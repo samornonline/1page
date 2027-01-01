@@ -413,7 +413,7 @@
     <canvas id="hidden-canvas" width="1240" height="1754"></canvas>
 
     <footer class="bg-slate-950 text-slate-300 text-center py-4 border-t border-slate-800 text-xs">
-        &copy; 2569 TE@M Dev: <span class="text-amber-300 font-semibold">✨ Version : 2.55 (Cloudflare) 🎉</span>
+        &copy; 2569 TE@M Dev: <span class="text-amber-300 font-semibold">✨ Version : 2.54 (Cloudflare) 🎉</span>
     </footer>
 
     <script>
@@ -681,10 +681,9 @@
         let lastImageFrames = [];
         const visitImagePos = { x: 50, y: 50 };
 
-        // ---- ตารางผลการปฏิบัติประจำวัน (ในรูปภาพ) ----
-        // 1 รายการ = 3 คอลัมน์ (รายการ / จำนวน / หน่วยนับ)
-        // 3 รายการต่อแถว = 9 คอลัมน์ต่อแถว, 9 รายการ = 3 แถว
-        const DAILY_TABLE_ITEMS_PER_ROW = 3;
+        // ---- การจัดวางเนื้อหาในรูปภาพ ----
+        const TWOCOL_GAP = 30; // ระยะห่างระหว่างคอลัมน์ (ใช้เฉพาะรายงานประจำวัน)
+        const DAILY_TABLE_SIZE_DIFF = { label: 2, count: 2, unit: 6 }; // ขนาดตัวอักษรเล็กกว่าเนื้อหา (px)
 
         const isVisitMode = () => !!(textInput && textInput.value.trim() === VISIT_HEADER_VALUE);
         const getUsableSlots = () => [imgSlot1, imgSlot2, imgSlot3, imgSlot4, imgSlot5].filter(slot => slot.active && slot.element);
@@ -1187,33 +1186,35 @@
             drawCanvas();
         };
 
-        // วาดตารางผลการปฏิบัติ: ไม่มีเส้นขอบ, รายการ(fs-2) / จำนวน(fs-2, ตัวหนา) / หน่วยนับ(fs-4)
+        // ตารางผลการปฏิบัติประจำวัน: แถวละ 1 รายการ = [รายการที่ดำเนินการ | จำนวน (ชิดขวา) | หน่วยนับ]
         const drawDailyTable = (item, top, boxX, boxW) => {
             const fs = item.fs;
             const tableX = boxX + 35;
             const tableW = boxW - 70;
-            const groupW = tableW / DAILY_TABLE_ITEMS_PER_ROW;
-            const labelW = Math.round(groupW * 0.66);
-            const countW = Math.round(groupW * 0.14);
-            const unitW = groupW - labelW - countW;
+            const labelW = Math.round(tableW * 0.6);
+            const countW = Math.round(tableW * 0.16);
+            const unitW = tableW - labelW - countW;
             const fontFamily = `'Noto Sans Thai', 'Sarabun', sans-serif`;
+            const fsLabel = fs - DAILY_TABLE_SIZE_DIFF.label;
+            const fsCount = fs - DAILY_TABLE_SIZE_DIFF.count;
+            const fsUnit = fs - DAILY_TABLE_SIZE_DIFF.unit;
             ctx.save();
             ctx.fillStyle = "#0f172a";
             ctx.textBaseline = 'middle';
             item.items.forEach((it, i) => {
-                const row = Math.floor(i / DAILY_TABLE_ITEMS_PER_ROW);
-                const col = i % DAILY_TABLE_ITEMS_PER_ROW;
-                const gx = tableX + col * groupW;
-                const cy = top + row * item.rowH + item.rowH / 2;
+                const cy = top + i * item.rowH + item.rowH / 2;
+                // คอลัมน์ 1: รายการที่ดำเนินการ
                 ctx.textAlign = 'left';
-                ctx.font = `${fs - 2}px ${fontFamily}`;
-                ctx.fillText(it.label, gx + 6, cy, labelW - 10);
-                ctx.textAlign = 'center';
-                ctx.font = `bold ${fs - 2}px ${fontFamily}`;
-                ctx.fillText(String(it.value), gx + labelW + countW / 2, cy, countW - 4);
+                ctx.font = `${fsLabel}px ${fontFamily}`;
+                ctx.fillText(it.label, tableX + 6, cy, labelW - 12);
+                // คอลัมน์ 2: จำนวนครั้ง ชิดขวาของคอลัมน์
+                ctx.textAlign = 'right';
+                ctx.font = `bold ${fsCount}px ${fontFamily}`;
+                ctx.fillText(String(it.value), tableX + labelW + countW - 8, cy);
+                // คอลัมน์ 3: หน่วยนับ
                 ctx.textAlign = 'left';
-                ctx.font = `${fs - 4}px ${fontFamily}`;
-                ctx.fillText(it.unit, gx + labelW + countW + 6, cy, unitW - 8);
+                ctx.font = `${fsUnit}px ${fontFamily}`;
+                ctx.fillText(it.unit, tableX + labelW + countW + 12, cy, unitW - 12);
             });
             ctx.restore();
         };
@@ -1375,32 +1376,47 @@
                 currentOffsetDrawY = outerBoxY + outerBoxH + 10;
             }
 
+            const isDailyReport = !!(textInput && textInput.value === "รายงานผลการปฏิบัติประจำวัน");
             const rawLines = [];
             const dateVal = document.getElementById('event-date')?.value || "";
             const timeVal = document.getElementById('event-time')?.value || "";
-            if (dateVal || timeVal) rawLines.push({ text: `📆 วันที่ ${getThaiDateString(dateVal)}   🕒 เวลา ${timeVal} น.`, bold: true, row: 'top' });
+            if (dateVal || timeVal) rawLines.push({ text: `📆 วันที่ ${getThaiDateString(dateVal)}   🕒 เวลา ${timeVal} น.`, bold: true });
 
+            // คอลัมน์ซ้าย: ภายใต้การอำนวยการของ
+            const commanderLines = [];
             const commanders = [];
             document.querySelectorAll('.cmd-checkbox').forEach(cb => { if (cb.checked) commanders.push(getCommanderParts(cb)); });
             if (commanders.length > 0) {
-                if (document.getElementById('show-commanders')?.checked) rawLines.push({ text: "🎖️ ภายใต้การอำนวยการของ", bold: true, col: 'left' });
+                if (document.getElementById('show-commanders')?.checked) commanderLines.push({ text: "🎖️ ภายใต้การอำนวยการของ", bold: true });
                 commanders.forEach(cmd => {
-                    rawLines.push({ text: `▪ ${cmd.name}`, bold: false, col: 'left' });
-                    if (cmd.duty) rawLines.push({ text: cmd.duty, bold: false, col: 'left', indent: COMMANDER_DUTY_INDENT });
+                    commanderLines.push({ text: `▪ ${cmd.name}`, bold: false });
+                    if (cmd.duty) commanderLines.push({ text: cmd.duty, bold: false, indent: COMMANDER_DUTY_INDENT });
                 });
             }
 
+            // คอลัมน์ขวา: มอบหมายสั่งการให้ + ผู้ปฏิบัติ
+            const assignLines = [];
             const selectedPatrol = patrolSelect?.value || "";
             const selectedOperators = [...document.querySelectorAll('.operator-checkbox:checked')].map(cb => cb.value);
             if (selectedPatrol) {
-                if (document.getElementById('show-assignment-report')?.checked) rawLines.push({ text: `👮🏻‍♂️ มอบหมายสั่งการให้: ${selectedPatrol}`, bold: true, col: 'left' });
+                if (document.getElementById('show-assignment-report')?.checked) assignLines.push({ text: `👮🏻‍♂️ มอบหมายสั่งการให้: ${selectedPatrol}`, bold: true });
                 let displayOps = [...selectedOperators];
                 if (displayOps.length > 3 && selectedPatrol !== PHARAT_PATROL_VALUE) displayOps = [displayOps[0], `พร้อมกำลังเจ้าหน้าที่ตำรวจ รวม ${displayOps.length} นาย`];
-                displayOps.forEach(op => rawLines.push({ text: `▪ ${op}`, bold: false, col: 'left' }));
+                displayOps.forEach(op => assignLines.push({ text: `▪ ${op}`, bold: false }));
+            }
+
+            if (isDailyReport) {
+                // รายงานประจำวัน: ผังสองคอลัมน์ (ซ้าย = ผู้บังคับบัญชา, ขวา = มอบหมาย/ผู้ปฏิบัติ)
+                if (commanderLines.length > 0 || assignLines.length > 0) {
+                    rawLines.push({ kind: 'twocol', left: commanderLines, right: assignLines });
+                }
+            } else {
+                commanderLines.forEach(l => rawLines.push(l));
+                assignLines.forEach(l => rawLines.push(l));
             }
 
             const showReportHeading = document.getElementById('show-report-heading')?.checked ?? true;
-            if (textInput && textInput.value === "รายงานผลการปฏิบัติประจำวัน") {
+            if (isDailyReport) {
                 // ข้อความนำ
                 rawLines.push({ text: (showReportHeading ? "🚨 ผลการปฏิบัติ: " : "") + DAILY_INTRO_TEXT, bold: false, head: showReportHeading ? "🚨 ผลการปฏิบัติ:" : null });
                 // ผลการปฏิบัติ (ระบุเป็นตัวเลข) แสดงเป็นตาราง
@@ -1435,7 +1451,7 @@
                 const sdVal = document.getElementById('subdistrict-select')?.value || "ตลาดกระทุ่มแบน";
                 detailTextLoc = wpVal ? `${wpVal} ต.${sdVal} อ.${getDistrictName()} จ.${getProvinceName()}` : `พื้นที่ ต.${sdVal} อ.${getDistrictName()} จ.${getProvinceName()}`;
             }
-            rawLines.push({ text: `🗺️ ${detailTextLoc}`, bold: false, row: 'bottom' });
+            rawLines.push({ text: `🗺️ ${detailTextLoc}`, bold: false });
 
             const textOuterBoxW = 1160, textOuterBoxX = (canvas.width - textOuterBoxW) / 2;
             const badgeText = "📝 รายละเอียด";
@@ -1450,10 +1466,25 @@
             const buildItems = (fs) => {
                 const out = [];
                 const gap = gapOf(fs);
+                const fontOf = (bold) => `${bold ? 'bold ' : ''}${fs}px 'Noto Sans Thai', 'Sarabun', sans-serif`;
                 rawLines.forEach(item => {
                     if (item.kind === 'table') {
-                        const rows = Math.ceil(item.items.length / DAILY_TABLE_ITEMS_PER_ROW);
-                        out.push({ kind: 'table', items: item.items, fs, rowH: gap, h: rows * gap + 10 });
+                        out.push({ kind: 'table', items: item.items, fs, rowH: gap, h: item.items.length * gap });
+                        return;
+                    }
+                    if (item.kind === 'twocol') {
+                        const colW = (textOuterBoxW - 70 - TWOCOL_GAP) / 2;
+                        const wrapCol = (lines) => {
+                            const res = [];
+                            lines.forEach(l => {
+                                const wrapped = wrapText(l.text, colW - (l.indent || 0), fontOf(l.bold));
+                                wrapped.forEach(w => res.push({ text: w, bold: l.bold, indent: l.indent || 0 }));
+                            });
+                            return res;
+                        };
+                        const L = wrapCol(item.left), R = wrapCol(item.right);
+                        const rows = Math.max(L.length, R.length);
+                        out.push({ kind: 'twocol', left: L, right: R, colW, fs, rowH: gap, h: rows * gap });
                         return;
                     }
                     const wrapped = wrapText(item.text, textOuterBoxW - 70 - (item.indent || 0), `${item.bold || item.head ? 'bold ' : ''}${fs}px 'Noto Sans Thai', 'Sarabun', sans-serif`);
@@ -1508,16 +1539,25 @@
             ctx.strokeStyle = getGoldGradient(textOuterBoxX, textOuterBoxY, textOuterBoxW, textOuterBoxH); ctx.lineWidth = 3; ctx.stroke();
             ctx.restore();
 
+            const drawTextLine = (text, bold, x, y, fs, h) => {
+                ctx.save();
+                ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = "#0f172a";
+                ctx.font = `${bold ? 'bold ' : ''}${fs}px 'Noto Sans Thai', 'Sarabun', sans-serif`;
+                ctx.fillText(text, x, y + h / 2);
+                ctx.restore();
+            };
+
             let cursorY = textOuterBoxY + 25;
             processedLines.forEach(item => {
                 if (item.kind === 'table') {
                     drawDailyTable(item, cursorY, textOuterBoxX, textOuterBoxW);
+                } else if (item.kind === 'twocol') {
+                    const leftX = textOuterBoxX + 35;
+                    const rightX = leftX + item.colW + TWOCOL_GAP;
+                    item.left.forEach((l, i) => drawTextLine(l.text, l.bold, leftX + l.indent, cursorY + i * item.rowH, item.fs, item.rowH));
+                    item.right.forEach((r, i) => drawTextLine(r.text, r.bold, rightX + r.indent, cursorY + i * item.rowH, item.fs, item.rowH));
                 } else {
-                    ctx.save();
-                    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = "#0f172a";
-                    ctx.font = `${item.bold ? 'bold ' : ''}${fittedFontSize}px 'Noto Sans Thai', 'Sarabun', sans-serif`;
-                    ctx.fillText(item.text, textOuterBoxX + 35 + item.indent, cursorY + item.h / 2);
-                    ctx.restore();
+                    drawTextLine(item.text, item.bold, textOuterBoxX + 35 + item.indent, cursorY, fittedFontSize, item.h);
                 }
                 cursorY += item.h;
             });
